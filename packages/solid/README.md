@@ -23,12 +23,12 @@ It's build on top of Mozilla's [PDF.js](https://github.com/mozilla/pdf.js), and 
 
 ## Getting started with PDFSlick for SolidJS
 
-`@pdfslick/solid` 5 requires Solid 2. If your app uses Solid 1, install `@pdfslick/solid@4`.
+Starting with 5.0.1, `@pdfslick/solid` requires `solid-js@^2.0.3` and `@solidjs/web@^2.0.0`. If your app uses Solid 1, install `@pdfslick/solid@4`.
 
 ```shell
-npm install @pdfslick/solid@5 solid-js@2 @solidjs/web@2
-# yarn add @pdfslick/solid@5 solid-js@2 @solidjs/web@2
-# pnpm add @pdfslick/solid@5 solid-js@2 @solidjs/web@2
+npm install @pdfslick/solid@5 solid-js@^2.0.3 @solidjs/web@2
+# yarn add @pdfslick/solid@5 solid-js@^2.0.3 @solidjs/web@2
+# pnpm add @pdfslick/solid@5 solid-js@^2.0.3 @solidjs/web@2
 ```
 
 For TypeScript, set `jsxImportSource` to `@solidjs/web` in your `tsconfig.json`.

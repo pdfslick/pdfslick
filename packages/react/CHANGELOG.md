@@ -1,5 +1,19 @@
 # @pdfslick/react
 
+## 5.0.1
+
+### Major Changes
+
+- Align React with Core and Solid at 5.0.1. Update `@pdfslick/react` from 4.x to `^5.0.1`. If you also install `@pdfslick/core` directly, update it to the same version to avoid loading two copies. Existing hook and component imports still work.
+
+### Patch Changes
+
+- Ship the matching PDF.js worker with the standalone UMD bundle. When self-hosting, serve the entire `dist/umd` directory so the viewer can load `pdfjs-dist/build/pdf.worker.min.mjs`.
+- Keep the loaded viewer when thumbnail refs change and use the latest options when loading a new document.
+- Include a TypeScript declaration for `@pdfslick/react/dist/pdf_viewer.css`.
+- Updated dependencies
+  - @pdfslick/core@5.0.1
+
 ## 4.0.4
 
 ### Patch Changes
