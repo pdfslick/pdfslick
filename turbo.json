@@ -15,7 +15,7 @@
     },
     "web#build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "out/**"]
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "out/**"]
     },
     "svelteweb#build": {
       "dependsOn": ["^build"],

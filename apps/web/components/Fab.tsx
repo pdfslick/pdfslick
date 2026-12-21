@@ -9,7 +9,7 @@ import {
 } from "react-icons/vsc";
 import Logo from "./Logo";
 import { Menu, Transition } from "@headlessui/react";
-import { ChangeEvent, Fragment, MutableRefObject, useRef } from "react";
+import { ChangeEvent, Fragment, useRef } from "react";
 import clsx from "clsx";
 import { pdfDocsList } from "./pdfDocs";
 import Link from "next/link";
@@ -25,7 +25,7 @@ export default function Fab({
   showNonExisting = false,
 }: FabProps) {
   const router = useRouter();
-  const openPdfFileRef = useRef() as MutableRefObject<HTMLInputElement>;
+  const openPdfFileRef = useRef<HTMLInputElement>(null);
 
   function handleOpenPdfFile(e: ChangeEvent<HTMLInputElement>) {
     if (e.target.files && e.target.files[0]) {
@@ -146,7 +146,7 @@ export default function Fab({
                   <Menu.Item>
                     {({ active }) => (
                       <button
-                        onClick={() => openPdfFileRef.current.click()}
+                        onClick={() => openPdfFileRef.current?.click()}
                         className={clsx(
                           "w-full items-center flex space-x-2 box-border text-left px-2 py-1.5 text-sm disabled:opacity-50",
                           {

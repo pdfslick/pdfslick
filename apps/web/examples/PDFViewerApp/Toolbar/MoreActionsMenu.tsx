@@ -1,10 +1,4 @@
-import {
-  ChangeEvent,
-  Fragment,
-  MutableRefObject,
-  useRef,
-  useState,
-} from "react";
+import { ChangeEvent, Fragment, useRef, useState } from "react";
 import { Menu, Transition } from "@headlessui/react";
 import {
   VscKebabVertical,
@@ -37,7 +31,7 @@ type MoreActionsMenuProps = {
 
 const MoreActionsMenu = ({ usePDFSlickStore }: MoreActionsMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const openPdfFileRef = useRef() as MutableRefObject<HTMLInputElement>;
+  const openPdfFileRef = useRef<HTMLInputElement>(null);
 
   const {
     pdfSlick,
@@ -128,7 +122,7 @@ const MoreActionsMenu = ({ usePDFSlickStore }: MoreActionsMenuProps) => {
               <Menu.Item>
                 {({ active }) => (
                   <button
-                    onClick={() => openPdfFileRef.current.click()}
+                    onClick={() => openPdfFileRef.current?.click()}
                     className={clsx(
                       "w-full items-center flex space-x-2 box-border text-left px-2 py-1.5 text-xs disabled:opacity-50",
                       {

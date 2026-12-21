@@ -1,4 +1,4 @@
-import { FC, useRef, MutableRefObject } from "react";
+import type { FC } from "react";
 import { type TUsePDFSlickStore } from "@pdfslick/react";
 import clsx from "clsx";
 
@@ -19,11 +19,9 @@ const AttachmentButton: FC<AttachmentButtonProps> = ({
   content,
 }) => {
   const pdfSlick = usePDFSlickStore((s) => s.pdfSlick);
-  const ref = useRef() as MutableRefObject<HTMLButtonElement>;
 
   return (
     <button
-      ref={ref}
       className="w-full box-border rounded text-left hover:text-slate-900 p-1 hover:bg-slate-200"
       onClick={() =>
         pdfSlick?.openOrDownloadData(content, filename)

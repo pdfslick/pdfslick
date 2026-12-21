@@ -296,26 +296,26 @@ Depending on your needs, at this you might find it useful to continue with learn
 
 Use the Node version in `.nvmrc` and the npm version in the root `package.json`. Run `npm ci` from the repository root, then `npm run dev` to start the examples. Turbo builds or restores each library before starting its watcher and the apps that use it.
 
-To run just the vanilla demo and watch Core, use `npm run dev -- --filter=vanillajs...` and open [localhost:5173](http://localhost:5173/). The trailing `...` includes the demo's workspace dependencies.
+To run the Next.js site and watch Core and React, use `npm run dev -- --filter=web...` and open [localhost:3000](http://localhost:3000/). The trailing `...` includes the site's workspace dependencies.
+
+To run just the vanilla demo and watch Core, use `npm run dev -- --filter=vanillajs...` and open [localhost:5173](http://localhost:5173/).
 
 - `npm run lint` checks the repository with the shared ESLint configuration.
 - `npm run test:lint` checks how the Next.js lint plugin finds workspace pages and reports internal links.
 - `npm run typecheck` checks all packages and apps. Turbo builds the dependencies that supply their TypeScript declarations.
 - `npm run build` creates production packages and demo sites.
 - `npm run test:packages` checks the built packages for worker files, viewer styles and standalone browser exports.
+- `npm run test:web` checks the exported docs layout and PDF worker after a site build.
 
 All three packages use Vite 8 library mode. Core and React watch ESM during development. Their production builds also include standalone UMD bundles with their own PDF.js workers. Solid builds ESM and CommonJS together and ships JSX source. To rebuild Solid and Core, run `npm run build -- --filter=@pdfslick/solid` from the root.
 
 To check one workspace and its dependencies, run `npm run typecheck -- --filter=@pdfslick/react` or substitute another workspace name.
 
-### Dependency overrides
+### Dependency override
 
-Two packages pin older CSS tools. The root `package.json` scopes each override to the package that needs it.
+`@tailwindcss/typography` 0.5.20 pins `postcss-selector-parser` 6.0.10. The root `package.json` overrides it with the [patched 7.x line](https://github.com/advisories/GHSA-rj75-hqrm-r3gf) shared with the other CSS tools.
 
-- Next.js 15.5.31 pins PostCSS 8.4.31. The override uses the same PostCSS range as Vite 8.4.5 and includes the [source map fix](https://github.com/advisories/GHSA-fxqj-rqcc-2cmp).
-- `@tailwindcss/typography` 0.5.20 pins `postcss-selector-parser` 6.0.10. The override uses the [patched 7.x line](https://github.com/advisories/GHSA-rj75-hqrm-r3gf) shared with the other CSS tools.
-
-When upgrading either package, try dropping its override. Check the resolved versions in the lockfile, then run `npm ci`, `npm audit` and `npm run build`.
+When upgrading `@tailwindcss/typography`, try dropping its override. Check the resolved versions in the lockfile, then run `npm ci`, `npm audit` and `npm run build`.
 
 ## Author
 
