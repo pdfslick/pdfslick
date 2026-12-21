@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { type PDFSlickState, PDFSlick, create } from '@pdfslick/core';
+	import { PDFSlick, create } from '@pdfslick/core';
 	import { onMount, onDestroy } from 'svelte';
 	import Thumbsbar from './Thumbsbar/Thumbsbar.svelte';
 	import Toolbar from './Toolbar/Toolbar.svelte';
@@ -15,7 +15,6 @@
 
 	let container: HTMLDivElement;
 	let thumbs = $state<HTMLDivElement>();
-	let store: import('zustand/vanilla').StoreApi<PDFSlickState>;
 	let pdfSlick: PDFSlick;
 	let unsubscribe: () => void = () => {};
 	let openedInitial = $state(false);
@@ -34,7 +33,7 @@
 		/**
 		 * Create the PDF Slick store
 		 */
-		store = create();
+		const store = create();
 
 		/**
 		 * Create the PDF Slick instance

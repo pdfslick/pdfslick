@@ -13,7 +13,7 @@ import type {
   PDFSlickState,
   PDFException,
 } from "@pdfslick/core";
-import { StoreApi } from "zustand";
+import type { StoreApi } from "zustand/vanilla";
 import PDFSlickViewer from "./PDFSlickViewer";
 import { PDFSlickThumbnails } from "./PDFSlickThumbnails";
 
