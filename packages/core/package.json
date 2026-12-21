@@ -40,7 +40,6 @@
   "scripts": {
     "lint": "eslint .",
     "dev": "vite build --watch --mode development",
-    "devdev": "vite build",
     "build": "vite build && vite build --mode umd",
     "typecheck": "tsc --noEmit"
   },

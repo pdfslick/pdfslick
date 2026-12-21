@@ -294,14 +294,16 @@ Depending on your needs, at this you might find it useful to continue with learn
 
 ## Local development
 
-Use the Node version in `.nvmrc` and the npm version in the root `package.json`. Run `npm ci` from the repository root, then `npm run dev` to start the examples.
+Use the Node version in `.nvmrc` and the npm version in the root `package.json`. Run `npm ci` from the repository root, then `npm run dev` to start the examples. Turbo builds or restores each library before starting its watcher and the apps that use it.
+
+To run just the vanilla demo and watch Core, use `npm run dev -- --filter=vanillajs...` and open [localhost:5173](http://localhost:5173/). The trailing `...` includes the demo's workspace dependencies.
 
 - `npm run lint` checks the repository with the shared ESLint configuration.
 - `npm run typecheck` checks all packages and apps. Turbo builds the dependencies that supply their TypeScript declarations.
 - `npm run build` creates production packages and demo sites.
 - `npm run test:packages` checks the built packages for worker files, viewer styles and standalone browser exports.
 
-All three packages use Vite library mode. Core and React build ESM for development and add standalone UMD bundles with their own PDF.js workers for production. Solid builds ESM and CommonJS together and ships JSX source. To rebuild Solid and Core, run `npm run build -- --filter=@pdfslick/solid` from the root.
+All three packages use Vite 8 library mode. Core and React watch ESM during development. Their production builds also include standalone UMD bundles with their own PDF.js workers. Solid builds ESM and CommonJS together and ships JSX source. To rebuild Solid and Core, run `npm run build -- --filter=@pdfslick/solid` from the root.
 
 To check one workspace and its dependencies, run `npm run typecheck -- --filter=@pdfslick/react` or substitute another workspace name.
 
