@@ -1,36 +1,36 @@
-import { createSignal, onMount } from "solid-js";
+import { createSignal, type Accessor } from "solid-js";
 import { createResizeObserver } from "@solid-primitives/resize-observer";
-import { type PDFSlickState, PDFSlickThumbnails } from "@pdfslick/solid";
+import {
+  type PDFSlick,
+  type PDFSlickState,
+  PDFSlickThumbnails,
+} from "@pdfslick/solid";
 
 type ThumbnailsProps = {
   store: PDFSlickState;
+  pdfSlick: Accessor<PDFSlick | null>;
   thumbsRef: (instance: HTMLElement) => void;
   show: boolean;
 };
 
 const Thumbnails = (props: ThumbnailsProps) => {
-  let ref!: HTMLDivElement;
+  const [ref, setRef] = createSignal<HTMLDivElement>();
   const [width, setWidth] = createSignal(200);
 
   const cols = () => Math.round(width() / 200);
 
-  onMount(() => {
-    createResizeObserver(ref, ({ width, height }, el) => {
-      if (el === ref) {
-        setWidth(width);
-      }
-    });
-  });
+  createResizeObserver(ref, ({ width }) => setWidth(width));
 
   return (
     <div
-      class="overflow-auto absolute inset-0"
-      classList={{ invisible: !props.show }}
-      ref={ref}
+      class={["overflow-auto absolute inset-0", { invisible: !props.show }]}
+      ref={setRef}
     >
       <div class="px-2 relative h-full">
         <PDFSlickThumbnails
-          {...{ thumbsRef: props.thumbsRef, store: props.store }}
+          thumbsRef={props.thumbsRef}
+          store={props.store}
+          pdfSlick={props.pdfSlick}
           class="grid gap-2 mx-auto pb-4"
           classList={{
             "grid-cols-1": cols() === 1,
@@ -45,24 +45,28 @@ const Thumbnails = (props: ThumbnailsProps) => {
                 <div class="flex justify-center">
                   <button
                     onClick={() => props.store.pdfSlick?.gotoPage(pageNumber)}
-                    class="p-0.5"
-                    classList={{
-                      "bg-blue-400 shadow-sm":
-                        loaded && pageNumber === props.store.pageNumber,
-                      "bg-transparent":
-                        pageNumber !== props.store.pageNumber || !loaded,
-                    }}
+                    class={[
+                      "p-0.5",
+                      {
+                        "bg-blue-400 shadow-sm":
+                          loaded && pageNumber === props.store.pageNumber,
+                        "bg-transparent":
+                          pageNumber !== props.store.pageNumber || !loaded,
+                      },
+                    ]}
                   >
                     <div
-                      class="box-border relative border"
-                      classList={{
-                        "border-slate-300 border-solid bg-slate-400/5 shadow-xs":
-                          !loaded,
-                        "border-slate-300 border-solid hover:border-blue-400 shadow-sm hover:shadow-sm":
-                          loaded && pageNumber !== props.store.pageNumber,
-                        "border-transparent border-solid shadow-md":
-                          loaded && pageNumber === props.store.pageNumber,
-                      }}
+                      class={[
+                        "box-border relative border",
+                        {
+                          "border-slate-300 border-solid bg-slate-400/5 shadow-xs":
+                            !loaded,
+                          "border-slate-300 border-solid hover:border-blue-400 shadow-sm hover:shadow-sm":
+                            loaded && pageNumber !== props.store.pageNumber,
+                          "border-transparent border-solid shadow-md":
+                            loaded && pageNumber === props.store.pageNumber,
+                        },
+                      ]}
                       style={{
                         width: `${width + 2}px`,
                         height: `${height + 2}px`,

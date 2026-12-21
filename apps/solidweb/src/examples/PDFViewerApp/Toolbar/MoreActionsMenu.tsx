@@ -1,5 +1,6 @@
-import { createSignal, type JSX } from "solid-js";
-import { DropdownMenu } from "@kobalte/core";
+import { createSignal } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import * as DropdownMenu from "@kobalte/core/dropdown-menu";
 import {
   VsKebabVertical,
   VsRefresh,
@@ -52,7 +53,7 @@ const MoreActionsMenu = ({ store }: MoreActionsMenuProps) => {
         <input
           id="openPdfFileAction"
           ref={openPdfFileRef}
-          tabIndex={-1}
+          tabindex={-1}
           type="file"
           accept=".pdf,application/pdf"
           onChange={handleOpenPdfFile}

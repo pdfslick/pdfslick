@@ -34,8 +34,7 @@ const AttachmentButton: Component<AttachmentButtonProps> = (props) => {
 const Attachments: Component<AttachmentsProps> = (props) => {
   return (
     <div
-      class="overflow-auto absolute inset-0"
-      classList={{ invisible: !props.show }}
+      class={["overflow-auto absolute inset-0", { invisible: !props.show }]}
     >
       <div class="p-2 text-slate-700 text-sm">
         <For each={Array.from(props.store.attachments.values())}>

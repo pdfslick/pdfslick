@@ -1,4 +1,12 @@
-import { type Accessor , createStore, reconcile, createEffect, createSignal, onCleanup } from "solid-js";
+import {
+  type Accessor,
+  createStore,
+  reconcile,
+  createEffect,
+  createSignal,
+  markRaw,
+  onCleanup,
+} from "solid-js";
 import { create, PDFSlick } from "@pdfslick/core";
 import type {
   PDFSlickOptions,
@@ -11,7 +19,7 @@ import { PDFSlickThumbnails } from "./PDFSlickThumbnails";
 
 type TUsePDFSlick = (
   url: string | URL | ArrayBuffer | undefined,
-  options?: PDFSlickOptions
+  options?: PDFSlickOptions,
 ) => {
   isDocumentLoaded: Accessor<boolean>;
   viewerRef: (node: HTMLElement) => void;
@@ -28,13 +36,13 @@ function useStore<S extends StoreApi<unknown>>(api: S): ExtractState<S>;
 function useStore<S extends StoreApi<unknown>, U>(
   api: S,
   selector: (state: ExtractState<S>) => U,
-  equalityFn?: (a: U, b: U) => boolean
+  equalityFn?: (a: U, b: U) => boolean,
 ): U;
 
 function useStore<TState extends object, StateSlice>(
   api: StoreApi<TState>,
   selector: (state: TState) => StateSlice = api.getState as any,
-  equalityFn?: (a: StateSlice, b: StateSlice) => boolean
+  equalityFn?: (a: StateSlice, b: StateSlice) => boolean,
 ) {
   const initialValue = selector(api.getState()) as any;
   const [state, setState] = createStore(initialValue);
@@ -58,9 +66,8 @@ function useStore<TState extends object, StateSlice>(
 
 export const usePDFSlick: TUsePDFSlick = (url, options) => {
   const [isDocumentLoaded, setIsDocumentLoaded] = createSignal(false);
-  const [areContainersMounted, setContainersMounted] = createSignal(false);
   const [container, setContainer] = createSignal<HTMLElement | null>(null);
-  const [thumbs, setThumbs] = createSignal<HTMLElement | null>(null);
+  let thumbs: HTMLElement | null = null;
   const [error, setError] = createSignal<PDFException | null>(null);
 
   const [pdfSlick, setPdfSlick] = createSignal<PDFSlick | null>(null);
@@ -70,24 +77,24 @@ export const usePDFSlick: TUsePDFSlick = (url, options) => {
 
   const viewerRef = (node: HTMLElement) => {
     setContainer(node);
-    setContainersMounted(true);
   };
 
   const thumbsRef = (node: HTMLElement) => {
-    setThumbs(node);
+    thumbs = node;
   };
 
-	createEffect(
-		() => areContainersMounted(),
-		(areContainersMounted) => {
-    if (url && areContainersMounted) {
+  // A later thumbnails mount must not recreate the viewer.
+  createEffect(container, (element) => {
+    if (url && element) {
       const pdfSlick = new PDFSlick({
-        container: container()! as HTMLDivElement,
-        thumbs: thumbs() as HTMLDivElement,
+        container: element as HTMLDivElement,
+        thumbs: thumbs as HTMLDivElement,
         store: zustandStore,
         options,
         onError: (err) => setError(err),
       });
+      // PDF.js methods access private fields and need their original receiver.
+      markRaw(pdfSlick);
       setPdfSlick(pdfSlick);
       zustandStore.setState({ pdfSlick });
 
@@ -95,7 +102,7 @@ export const usePDFSlick: TUsePDFSlick = (url, options) => {
         setIsDocumentLoaded(true);
       });
     }
-		});
+  });
 
   return {
     isDocumentLoaded,

@@ -39,13 +39,12 @@
   "license": "MIT",
   "scripts": {
     "lint": "eslint \"**/*.ts*\"",
-    "dev": "concurrently \"rollup --config node:@pdfslick/rollup-config --watch\" \"wait-on ./dist && copyfiles -u 3 '../core/dist/pdf_viewer.css' ./dist\"",
-    "devdev": "rollup --config node:@pdfslick/rollup-config && copyfiles -u 3 \"../core/dist/pdf_viewer.css\" ./dist",
-    "build": "rollup --config node:@pdfslick/rollup-config --environment NODE_ENV:production && copyfiles -u 3 \"../core/dist/pdf_viewer.css\" ./dist"
+    "dev": "concurrently \"rollup --config node:@pdfslick/rollup-config --watch\" \"wait-on ./dist && node ../../config/rollup-config/copy-viewer-css.js\"",
+    "devdev": "rollup --config node:@pdfslick/rollup-config && node ../../config/rollup-config/copy-viewer-css.js",
+    "build": "rollup --config node:@pdfslick/rollup-config --environment NODE_ENV:production && node ../../config/rollup-config/copy-viewer-css.js"
   },
   "devDependencies": {
     "concurrently": "^9.2.4",
-    "copyfiles": "^2.4.1",
     "eslint": "^9.39.1",
     "eslint-config-custom": "0.0.0",
     "react": "^18.3.1",

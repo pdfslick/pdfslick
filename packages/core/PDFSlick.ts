@@ -34,7 +34,7 @@ import type {
     TEventBusOptions,
     TEventBusListener,
     TPDFDocumentOutline,
-    TPDFDocumentAttachments,
+    TPDFDocumentAttachment,
 } from "./types";
 
 import {
@@ -328,13 +328,21 @@ export class PDFSlick {
                 url: url.toString(),
             });
 
-            const rawAttachments =
-                (await pdfDocument.getAttachments()) as TPDFDocumentAttachments;
-            const attachments = new Map(
-                Object.keys(rawAttachments ?? {})
-                    .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
-                    .map((key) => [key, rawAttachments[key]])
+            const rawAttachments = await pdfDocument.getAttachments();
+            const entries = rawAttachments instanceof Map
+                ? Array.from(rawAttachments)
+                : Object.entries<TPDFDocumentAttachment>(rawAttachments ?? {});
+            entries.sort(([a], [b]) =>
+                a.toLowerCase().localeCompare(b.toLowerCase())
             );
+            const attachments = new Map<string, TPDFDocumentAttachment>();
+            for (const [id, file] of entries) {
+                // PDF.js can return just metadata until the content is requested.
+                if (this.document !== pdfDocument) return;
+                const content = file.content ?? await this.linkService.getAttachmentContent(id);
+                if (content) attachments.set(id, { ...file, content });
+            }
+            if (this.document !== pdfDocument) return;
             this.store.setState({ attachments });
 
             await this.#parseDocumentInfo();

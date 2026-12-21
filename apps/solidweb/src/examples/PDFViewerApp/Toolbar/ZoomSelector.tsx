@@ -1,4 +1,5 @@
-import { DropdownMenu, HoverCard } from "@kobalte/core";
+import * as DropdownMenu from "@kobalte/core/dropdown-menu";
+import * as HoverCard from "@kobalte/core/hover-card";
 import { VsAdd, VsRemove, VsChevronDown } from "solid-icons/vs";
 import { type PDFSlickState } from "@pdfslick/solid";
 

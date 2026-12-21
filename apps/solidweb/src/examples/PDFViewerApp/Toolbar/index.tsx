@@ -2,9 +2,8 @@ import {
     createEffect,
     createSignal,
     type Accessor,
-    type JSX,
-    onCleanup,
 } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
     VsChevronDown,
     VsChevronUp,
@@ -56,14 +55,9 @@ const Toolbar = ({
     const updatePageNumber = ({ pageNumber }: any) =>
         setWantedPageNumber(pageNumber);
 
-    createEffect(() => {
-        if (store.pdfSlick) {
-            store.pdfSlick?.on("pagechanging", updatePageNumber);
-        }
-    });
-
-    onCleanup(() => {
-        store.pdfSlick?.off("pagechanging", updatePageNumber);
+    createEffect(() => store.pdfSlick, (viewer) => {
+        viewer?.on("pagechanging", updatePageNumber);
+        return () => viewer?.off("pagechanging", updatePageNumber);
     });
 
     return (
@@ -197,7 +191,7 @@ const Toolbar = ({
                 <input
                     id="openPdfFile"
                     ref={openPdfFileRef}
-                    tabIndex={-1}
+                    tabindex={-1}
                     type="file"
                     accept=".pdf,application/pdf"
                     onChange={handleOpenPdfFile}

@@ -1,7 +1,7 @@
 import { VsChevronDown, VsCaseSensitive } from "solid-icons/vs";
 import { AnnotationEditorType, AnnotationEditorParamsType } from "pdfjs-dist";
 import { default as colors, colorNames, colorStrengths } from "../colors";
-import { DropdownMenu } from "@kobalte/core";
+import * as DropdownMenu from "@kobalte/core/dropdown-menu";
 
 import type { PDFSlickState } from "@pdfslick/solid";
 

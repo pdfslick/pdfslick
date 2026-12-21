@@ -21,6 +21,7 @@
       "outputs": []
     },
     "devdev": {
+      "dependsOn": ["^devdev"],
       "outputs": [
         "dist/**"
       ],

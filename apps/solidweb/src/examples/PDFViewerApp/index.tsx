@@ -10,6 +10,7 @@ type PDFViewerAppProps = {
 const PDFViewerApp: Component<PDFViewerAppProps> = ({ pdfFilePath }) => {
   const {
     viewerRef,
+    pdfSlick,
     thumbsRef,
     pdfSlickStore: store,
     PDFSlickViewer,
@@ -20,10 +21,10 @@ const PDFViewerApp: Component<PDFViewerAppProps> = ({ pdfFilePath }) => {
     <div class="absolute inset-0 bg-slate-200/70 flex flex-col pdfSlick">
       <Toolbar {...{ store, setIsThumbsbarOpen, isThumbsbarOpen }} />
       <div class="flex-1 flex">
-        <Thumbsbar {...{ store, isThumbsbarOpen, thumbsRef }} />
+        <Thumbsbar {...{ store, isThumbsbarOpen, thumbsRef, pdfSlick }} />
 
         <div class="flex-1 relative h-full">
-          <PDFSlickViewer {...{ store, viewerRef }} />
+          <PDFSlickViewer {...{ store, viewerRef, pdfSlick }} />
         </div>
       </div>
     </div>

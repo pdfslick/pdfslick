@@ -61,8 +61,7 @@ const renderOutlineItems: Component<{
 const Outline = (props: OutlineProps) => {
   return (
     <div
-      class="overflow-auto absolute inset-0"
-      classList={{ invisible: !props.show }}
+      class={["overflow-auto absolute inset-0", { invisible: !props.show }]}
     >
       <div class="p-2 pl-0.5 text-slate-700 text-sm">
         {renderOutlineItems({
