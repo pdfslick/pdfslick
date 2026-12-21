@@ -3,6 +3,7 @@
   "globalDependencies": [
     "**/.env.*local",
     "eslint.config.mjs",
+    "tooling/**",
     "tsconfig.base.json",
     "packages/tsconfig.json"
   ],
@@ -33,6 +34,7 @@
     },
     "dev": {
       "dependsOn": [
+        "devdev",
         "^devdev"
       ],
       "outputs": [

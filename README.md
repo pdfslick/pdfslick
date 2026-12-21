@@ -299,6 +299,9 @@ Use the Node version in `.nvmrc` and the npm version in the root `package.json`.
 - `npm run lint` checks the repository with the shared ESLint configuration.
 - `npm run typecheck` checks all packages and apps. Turbo builds the dependencies that supply their TypeScript declarations.
 - `npm run build` creates production packages and demo sites.
+- `npm run test:packages` checks the built packages for worker files, viewer styles and standalone browser exports.
+
+Core and React use Vite library mode. Development watches the ESM builds. Production also builds standalone UMD bundles with their own PDF.js workers. Solid still uses its Rollup preset. To rebuild just Core and React, run `npm run build -- --filter=@pdfslick/react` from the root.
 
 To check one workspace and its dependencies, run `npm run typecheck -- --filter=@pdfslick/react` or substitute another workspace name.
 

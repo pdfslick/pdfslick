@@ -36,6 +36,7 @@
     "dev": "turbo run dev",
     "lint": "eslint .",
     "typecheck": "turbo run typecheck",
+    "test:packages": "node --test tooling/packages.test.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "changeset": "changeset",
     "version-packages": "turbo run build && changeset version",
@@ -48,7 +49,6 @@
     "@next/eslint-plugin-next": "^15.5.27",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.76.0",
-    "concurrently": "^9.2.4",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsx-a11y": "^6.10.2",
@@ -61,14 +61,12 @@
     "npm-check-updates": "^17.1.15",
     "prettier": "latest",
     "turbo": "^2.4.4",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vite": "^8.4.5"
   },
   "engines": {
     "node": "^22.20.0 || ^24.15.0 || >=26",
     "npm": ">=11.13.0"
-  },
-  "dependencies": {
-    "rollup": "^4.34.8"
   },
   "overrides": {
     "@next/eslint-plugin-next": {

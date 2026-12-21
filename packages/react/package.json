@@ -39,18 +39,16 @@
   "license": "MIT",
   "scripts": {
     "lint": "eslint .",
-    "dev": "concurrently \"rollup --config node:@pdfslick/rollup-config --watch\" \"wait-on ./dist && node ../../config/rollup-config/copy-viewer-css.js\"",
-    "devdev": "rollup --config node:@pdfslick/rollup-config && node ../../config/rollup-config/copy-viewer-css.js",
-    "build": "rollup --config node:@pdfslick/rollup-config --environment NODE_ENV:production && node ../../config/rollup-config/copy-viewer-css.js",
+    "dev": "vite build --watch --mode development",
+    "devdev": "vite build",
+    "build": "vite build && vite build --mode umd",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "concurrently": "^9.2.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "@types/react": "^18.3.5",
-    "@types/react-dom": "^18.3.0",
-    "wait-on": "^9.0.3"
+    "@types/react-dom": "^18.3.0"
   },
   "peerDependencies": {
     "react": ">=17",
@@ -58,16 +56,10 @@
   },
   "dependencies": {
     "@pdfslick/core": "^4.0.4",
-    "use-sync-external-store": "^1.6.0"
+    "use-sync-external-store": "^1.6.0",
+    "zustand": "^5.0.8"
   },
   "publishConfig": {
     "provenance": true
-  },
-  "rollup": {
-    "globals": {
-      "zustand": "zustand",
-      "@pdfslick/core": "PDFSlickCore"
-    },
-    "name": "PDFSlickReact"
   }
 }

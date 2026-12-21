@@ -42,9 +42,9 @@
   "license": "MIT",
   "scripts": {
     "lint": "eslint .",
-    "build": "rollup -c --environment NODE_ENV:production && tsc --emitDeclarationOnly && node ../../config/rollup-config/copy-viewer-css.js",
-    "devdev": "rollup -c && tsc --emitDeclarationOnly && node ../../config/rollup-config/copy-viewer-css.js",
-    "dev": "concurrently \"rollup -c -w\" \"wait-on ./dist && node ../../config/rollup-config/copy-viewer-css.js\"",
+    "build": "rollup -c --environment NODE_ENV:production && tsc --emitDeclarationOnly && node ../../tooling/copy-viewer-css.mjs",
+    "devdev": "rollup -c && tsc --emitDeclarationOnly && node ../../tooling/copy-viewer-css.mjs",
+    "dev": "concurrently \"rollup -c -w\" \"wait-on ./dist && node ../../tooling/copy-viewer-css.mjs\"",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
@@ -57,6 +57,7 @@
     "babel-preset-solid": "^2.0.0-rc.2",
     "concurrently": "^9.2.4",
     "merge-anything": "^6.0.6",
+    "rollup": "^4.34.8",
     "rollup-preset-solid": "^3.0.0",
     "solid-js": "^2.0.0",
     "wait-on": "^9.0.3"
