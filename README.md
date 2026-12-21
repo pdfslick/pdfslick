@@ -292,6 +292,16 @@ Depending on your needs, at this you might find it useful to continue with learn
 
 [Learn more about PDFSlick](https://pdfslick.dev) | [Checkout the Examples](https://pdfslick.dev/examples)
 
+## Local development
+
+Use the Node version in `.nvmrc` and the npm version in the root `package.json`. Run `npm ci` from the repository root, then `npm run dev` to start the examples.
+
+- `npm run lint` checks the repository with the shared ESLint configuration.
+- `npm run typecheck` checks all packages and apps. Turbo builds the dependencies that supply their TypeScript declarations.
+- `npm run build` creates production packages and demo sites.
+
+To check one workspace and its dependencies, run `npm run typecheck -- --filter=@pdfslick/react` or substitute another workspace name.
+
 ## Author
 
 PDFSlick was conceived and developed, and is currently maintained by [Vancho Stojkov](https://github.com/van100j), who embarked on this project with the vision of simplifying PDF integration for modern web frameworks, leveraging the power of PDF.js while providing a developer-friendly API.

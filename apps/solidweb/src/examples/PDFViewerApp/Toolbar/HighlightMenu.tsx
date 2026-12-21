@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-key */
 import { VsChevronDown } from "solid-icons/vs";
 import { TbOutlineHighlight } from 'solid-icons/tb'
 import { AnnotationEditorType, AnnotationEditorParamsType } from "pdfjs-dist";

@@ -38,14 +38,15 @@
   ],
   "license": "MIT",
   "scripts": {
-    "lint": "eslint \"**/*.ts*\"",
+    "lint": "eslint .",
     "dev": "concurrently \"rollup -c --watch\" \"npm run css-watch\"",
     "devdev": "rollup -c && npm run css",
     "build": "rollup -c --environment NODE_ENV:production && npm run css",
-    "css": "cat ../../node_modules/pdfjs-dist/web/pdf_viewer.css ./styles/pdf_viewer.css | postcss -o dist/pdf_viewer.css",
+    "css": "cat ../../node_modules/pdfjs-dist/web/pdf_viewer.css ./styles/pdf_viewer.css | postcss -o dist/pdf_viewer.css && node ../../config/rollup-config/copy-viewer-css.js",
     "css-watch": "npm run css",
     "css-js": "node combine-css.js",
-    "css-watch-js": "npm run css -- --watch"
+    "css-watch-js": "npm run css -- --watch",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "pdfjs-dist": "6.5.438",
@@ -55,13 +56,9 @@
     "@pdfslick/rollup-config": "0.0.0",
     "autoprefixer": "^10.4.22",
     "concurrently": "^9.2.4",
-    "eslint": "^9.39.1",
-    "eslint-config-custom": "0.0.0",
     "postcss": "^8.5.6",
     "postcss-cli": "^12.0.0",
-    "postcss-url": "^10.1.3",
-    "tsconfig": "0.0.0",
-    "typescript": "5.9.3"
+    "postcss-url": "^10.1.3"
   },
   "publishConfig": {
     "provenance": true

@@ -5,7 +5,7 @@
 	 * We'll use predefined PDF url to a document, but if this were a
 	 * Svelte component this could be a property as well
 	 */
-	export let url = '/pdfs/us_constitution.pdf';
+	const url = '/pdfs/us_constitution.pdf';
 	let RO: ResizeObserver;
 	let container: HTMLDivElement;
 	let pdfSlick: PDFSlick;

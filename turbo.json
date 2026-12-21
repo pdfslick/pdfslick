@@ -1,7 +1,10 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "globalDependencies": [
-    "**/.env.*local"
+    "**/.env.*local",
+    "eslint.config.mjs",
+    "tsconfig.base.json",
+    "packages/tsconfig.json"
   ],
   "globalEnv": [
     "NODE_ENV"
@@ -17,7 +20,8 @@
         "!.next/cache/**"
       ]
     },
-    "lint": {
+    "typecheck": {
+      "dependsOn": ["^build"],
       "outputs": []
     },
     "devdev": {

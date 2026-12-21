@@ -48,7 +48,7 @@ const SearchBar = ({ usePDFSlickStore }: SearchBarProps) => {
     } else {
       pdfSlick?.eventBus.dispatch("findbarclose", {});
     }
-  }, [isOpen]);
+  }, [isOpen, pdfSlick?.eventBus]);
 
   return (
     <div className="relative w-fit">

@@ -53,7 +53,14 @@ const Thumbnails = ({ usePDFSlickStore, thumbsRef }: ThumbnailsProps) => {
                         height: `${height + 2}px`,
                       }}
                     >
-                      {src && <img src={src} width={width} height={height} />}
+                      {src && (
+                        <img
+                          src={src}
+                          alt={`Page ${pageLabel ?? pageNumber}`}
+                          width={width}
+                          height={height}
+                        />
+                      )}
                     </div>
                   </button>
                 </div>

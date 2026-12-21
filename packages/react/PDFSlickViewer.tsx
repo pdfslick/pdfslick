@@ -1,5 +1,5 @@
 import { useMeasure, useDebounce } from "./hooks";
-import type { TUsePDFSlickStore } from "@pdfslick/react";
+import type { TUsePDFSlickStore } from "./usePDFSlick";
 
 export type PDFSlickViewerProps = {
   viewerRef: (instance: HTMLElement) => void;

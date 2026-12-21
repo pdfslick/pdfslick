@@ -38,21 +38,18 @@
   ],
   "license": "MIT",
   "scripts": {
-    "lint": "eslint \"**/*.ts*\"",
+    "lint": "eslint .",
     "dev": "concurrently \"rollup --config node:@pdfslick/rollup-config --watch\" \"wait-on ./dist && node ../../config/rollup-config/copy-viewer-css.js\"",
     "devdev": "rollup --config node:@pdfslick/rollup-config && node ../../config/rollup-config/copy-viewer-css.js",
-    "build": "rollup --config node:@pdfslick/rollup-config --environment NODE_ENV:production && node ../../config/rollup-config/copy-viewer-css.js"
+    "build": "rollup --config node:@pdfslick/rollup-config --environment NODE_ENV:production && node ../../config/rollup-config/copy-viewer-css.js",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "concurrently": "^9.2.4",
-    "eslint": "^9.39.1",
-    "eslint-config-custom": "0.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
-    "tsconfig": "0.0.0",
-    "typescript": "5.9.3",
     "wait-on": "^9.0.3"
   },
   "peerDependencies": {

@@ -6,7 +6,7 @@
 	 * We'll use predefined PDF url to a document, but if this were a
 	 * Svelte component this could be a property as well
 	 */
-	export let url = '/pdfs/fw4.pdf';
+	const url = '/pdfs/fw4.pdf';
 
 	let RO: ResizeObserver;
 
@@ -96,16 +96,8 @@
 	const zoomOut = () => pdfSlick?.decreaseScale();
 	const zoomIn = () => pdfSlick?.increaseScale();
 
-	$: if (files) {
-		const [file] = [...files];
-
-		file
-			.arrayBuffer()
-			.then((f) => URL.createObjectURL(new Blob([f])))
-			.then((u) => {
-				url = u;
-				handleFile(u);
-			});
+	$: if (files?.[0]) {
+		files[0].arrayBuffer().then(handleFile);
 	}
 </script>
 

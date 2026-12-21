@@ -52,7 +52,7 @@ export default function CommentSidebar({ comments, isOpen, onClose, onSelectComm
   });
 
   function handleClose() {
-    onClose(); 1
+    onClose();
   }
 
   function handleSelectComment(commentId: string) {

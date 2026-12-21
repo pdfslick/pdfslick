@@ -105,7 +105,6 @@ export class PDFSlickPrintService {
         // returning from this method. Ensure that we can get sizes of the pages.
         if (!this.slick.viewer.pageViewsReady) {
             this.slick.l10n.get("pdfjs-printing-not-ready").then((msg) => {
-                // eslint-disable-next-line no-alert
                 window.alert(msg ?? "Warning: The PDF is not fully loaded for printing.");
             });
             return;
