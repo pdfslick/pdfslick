@@ -112,74 +112,42 @@ Provided with the PDF Document path and PDFSlick options object, the `usePDFSlic
 
 ## PDFSlick for SolidJS
 
-To get started with PDFSlick for SolidJS run:
+`@pdfslick/solid` 5 requires Solid 2. If your app uses Solid 1, install `@pdfslick/solid@4`.
 
 ```shell
-npm install @pdfslick/solid
-# yarn add @pdfslick/solid
-# pnpm add @pdfslick/solid
+npm install @pdfslick/solid@5 solid-js@2 @solidjs/web@2
+# yarn add @pdfslick/solid@5 solid-js@2 @solidjs/web@2
+# pnpm add @pdfslick/solid@5 solid-js@2 @solidjs/web@2
 ```
 
-You can start using PDFSlick with the `usePDFSlick()` hook, like with the following basic example:
+For TypeScript, set `jsxImportSource` to `@solidjs/web` in your `tsconfig.json`.
 
-```jsx
-import { Component, createSignal } from "solid-js";
+When upgrading from v4, pass the `pdfSlick` accessor from `usePDFSlick()` to both `PDFSlickViewer` and `PDFSlickThumbnails` as `pdfSlick={pdfSlick}`.
+
+```tsx
 import { usePDFSlick } from "@pdfslick/solid";
-import PDFNavigation from "./yourcomponents/PDFNavigation";
-
-//
-// It is required to include PDFSlick's CSS styles once
-// you can do it in your main `App.tsx` for example
-//
 import "@pdfslick/solid/dist/pdf_viewer.css";
 
-type PDFViewerComponentProps = {
-  pdfFilePath: string,
-};
-
-const PDFViewerComponent: Component<PDFViewerComponentProps> = ({
-  pdfFilePath,
-}) => {
+export default function PDFViewerApp(props: { pdfFilePath: string }) {
   const {
     viewerRef,
+    pdfSlick,
     pdfSlickStore: store,
     PDFSlickViewer,
-  } = usePDFSlick(pdfFilePath);
+  } = usePDFSlick(props.pdfFilePath);
 
   return (
-    <div class="absolute inset-0 flex flex-col pdfSlick">
-      <div class="flex-1 relative h-full">
-        <PDFSlickViewer {...{ store, viewerRef }} />
-
-        {/*
-          Pass PDFSlick's store to your custom components (like the `<PDFNavigation />` below) —
-          Toolbars, Sidebars, components which render thumbnails etc.
-          and use it as here to get and react on 
-          PDF document and viewer properties and changes
-        */}
-        <PDFNavigation {...{ store }} />
-
-        {/*
-          PDFSlick's store values automatically update
-        */}
-        <div className="absolute w-full top-0 left-0">
-          <p>Current scale: {store.scale}</p>
-          <p>Current page number: {store.pageNumber}</p>
-          <p>Total number of pages: {store.numPages}</p>
-        </div>
+    <div class="pdfSlick">
+      <p>Page {store.pageNumber} of {store.numPages}</p>
+      <div style={{ position: "relative", height: "80vh" }}>
+        <PDFSlickViewer store={store} viewerRef={viewerRef} pdfSlick={pdfSlick} />
       </div>
     </div>
   );
-};
-
-export default PDFViewerComponent;
+}
 ```
 
-Provided with the PDF Document path and options object, the `usePDFSlick()` hook returns an object consisting (among the other things) of:
-
-- `PDFSlickViewer` is the PDF Viewer component used for viewing the PDF document
-- `viewerRef` is the `ref` callback that is provided as a prop to the `<PDFSlickViewer />` component
-- `pdfSlickStore` is the PDFSlick store
+`viewerRef` connects the viewer to its container. The reactive `pdfSlickStore` provides the current page number, page count, and zoom level for custom controls.
 
 <br>
 

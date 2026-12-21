@@ -38,7 +38,7 @@
 		"wrangler": "^4.176.1"
 	},
 	"dependencies": {
-		"@pdfslick/core": "^4.0.3",
+		"@pdfslick/core": "^4.0.4",
 		"@tailwindcss/postcss": "^4.0.9",
 		"d3-drag": "^3.0.0",
 		"d3-selection": "^3.0.0",

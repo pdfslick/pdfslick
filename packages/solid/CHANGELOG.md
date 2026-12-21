@@ -1,5 +1,18 @@
 # @pdfslick/solid
 
+## 5.0.0
+
+### Major Changes
+
+- Upgrade to Solid 2. Install `solid-js@2` and `@solidjs/web@2`. For TypeScript, set `jsxImportSource` to `@solidjs/web`. Solid 1 apps should stay on `@pdfslick/solid@4`.
+
+  Both `PDFSlickViewer` and `PDFSlickThumbnails` now require the `pdfSlick` accessor returned by `usePDFSlick()`. Pass it as `pdfSlick={pdfSlick}`. The viewer preserves the original PDF.js instance and updates thumbnails when the viewer becomes available or the container changes size.
+
+### Patch Changes
+
+- Updated dependencies
+  - @pdfslick/core@4.0.4
+
 ## 4.0.3
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @pdfslick/react
 
+## 4.0.4
+
+### Patch Changes
+
+- Update `@pdfslick/core` to include the fix for missing embedded PDF attachments in the React viewer.
+- Updated dependencies
+  - @pdfslick/core@4.0.4
+
 ## 4.0.3
 
 ### Patch Changes
