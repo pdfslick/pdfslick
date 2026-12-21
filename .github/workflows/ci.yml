@@ -1,0 +1,48 @@
+name: CI
+
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: repository defaults
+            node: ""
+            npm: ""
+          # npm 12 requires a newer Node 22 patch than our minimum.
+          - name: Node 22 / npm 11
+            node: "22.20.0"
+            npm: "11.13.0"
+          - name: Node 24
+            node: "24.15.0"
+            npm: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verify
+        with:
+          node-version: ${{ matrix.node }}
+          npm-version: ${{ matrix.npm }}
+          cache: "true"
+      - name: Audit dependencies
+        if: matrix.node == ''
+        run: npm audit --audit-level=high
+      - name: Check standalone Pages builds
+        if: matrix.node == ''
+        run: bash .github/scripts/prepare-sites.sh

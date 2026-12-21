@@ -311,6 +311,39 @@ All three packages use Vite 8 library mode. Core and React watch ESM during deve
 
 To check one workspace and its dependencies, run `npm run typecheck -- --filter=@pdfslick/react` or substitute another workspace name.
 
+### Continuous integration
+
+Pull requests run the [shared checks](.github/actions/verify/action.yml) with the repository defaults and the minimum supported Node 22 and 24 versions. Node 22.20.0 uses npm 11.13.0. The other jobs use the npm version in `package.json`. The default job also runs `npm audit --audit-level=high`.
+
+To reproduce the default checks from a clean checkout, run the following commands at the repository root.
+
+```sh
+npm ci --no-fund --no-audit
+npm run lint -- --max-warnings=0
+npm run test:lint
+npm run typecheck
+npm run build
+npm run test:packages
+npm run test:web
+npm audit --audit-level=high
+RUNNER_TEMP="$(mktemp -d)" bash .github/scripts/prepare-sites.sh
+```
+
+### Deployment and publishing
+
+Pushes to `main` build and test all three sites. The build bundles SvelteKit's worker with its server modules. A fresh runner in the `production` environment deploys the resulting sites to Cloudflare Pages. Only the deployment step receives Cloudflare credentials.
+
+To publish, create a stable GitHub release with a `vX.Y.Z` tag on a commit in `main` that matches the versions of Core, React and Solid. The workflow skips prereleases. A read-only job verifies the workspace and packs the libraries. A fresh runner in the `npm` environment uses Node 26's bundled npm and trusted publishing to publish the tarballs with provenance. Only that job can request an OIDC token.
+
+If a release stops midway, rerun the failed job within seven days to reuse the same tarballs. The job skips versions whose integrity matches npm and stops if the contents differ.
+
+#### Maintainer settings
+
+- In GitHub **Settings → Environments**, choose **Selected branches and tags** for each environment. Allow only the branch `main` for `production` and only tags matching `v*` for `npm`. Keep creation and modification of release tags restricted to trusted maintainers.
+- Store `CF_ACCOUNT_ID` and `CF_API_TOKEN` as `production` environment secrets. Limit the token to Pages deployment access for the target account. Remove repository-level copies once the environment secrets work.
+- In the trusted publisher settings for each npm package, use the GitHub repository `pdfslick/pdfslick`, workflow filename `publish_packages_to_npm.yml` and environment `npm`. No npm token is needed.
+- In the branch protection rule for `main`, require the GitHub Actions checks `Verify (repository defaults)`, `Verify (Node 22 / npm 11)` and `Verify (Node 24)`.
+
 ### Dependency override
 
 `@tailwindcss/typography` 0.5.20 pins `postcss-selector-parser` 6.0.10. The root `package.json` overrides it with the [patched 7.x line](https://github.com/advisories/GHSA-rj75-hqrm-r3gf) shared with the other CSS tools.
