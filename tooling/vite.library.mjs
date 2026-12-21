@@ -1,9 +1,35 @@
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { copyFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, esmExternalRequirePlugin } from "vite";
-import { copyViewerCss } from "./copy-viewer-css.mjs";
+
+export function packageFiles({ cssEntry = false, tscArgs = [] } = {}) {
+  return {
+    name: "pdfslick-package-files",
+    buildStart() {
+      if (!cssEntry) this.addWatchFile(resolve("../core/dist/pdf_viewer.css"));
+    },
+    writeBundle({ format }) {
+      // Solid emits both formats in one build. They share types, JSX and CSS.
+      if (format === "cjs") return;
+      execFileSync(
+        process.execPath,
+        [fileURLToPath(import.meta.resolve("typescript/bin/tsc")), ...tscArgs],
+        { stdio: "inherit" },
+      );
+      if (format === "umd") return;
+      // TypeScript 6 checks side-effect imports of the published CSS.
+      if (cssEntry) {
+        writeFileSync("dist/pdf_viewer.css.d.ts", "export {};\n");
+      } else {
+        for (const file of ["pdf_viewer.css", "pdf_viewer.css.d.ts"]) {
+          copyFileSync(resolve("../core/dist", file), resolve("dist", file));
+        }
+      }
+    },
+  };
+}
 
 export function library({
   name,
@@ -60,31 +86,10 @@ export function library({
         umd &&
           peers.length > 0 &&
           esmExternalRequirePlugin({ external: peers }),
-        {
-          name: "pdfslick-package-files",
-          buildStart() {
-            if (!umd && !cssEntry) {
-              this.addWatchFile(resolve("../core/dist/pdf_viewer.css"));
-            }
-          },
-          writeBundle() {
-            execFileSync(
-              process.execPath,
-              [
-                fileURLToPath(import.meta.resolve("typescript/bin/tsc")),
-                "--emitDeclarationOnly",
-                "--outDir",
-                `dist/${format}`,
-              ],
-              { stdio: "inherit" },
-            );
-            if (umd) return;
-            // TypeScript 6 checks side-effect imports of the published CSS.
-            if (cssEntry)
-              writeFileSync("dist/pdf_viewer.css.d.ts", "export {};\n");
-            else copyViewerCss();
-          },
-        },
+        packageFiles({
+          cssEntry,
+          tscArgs: ["--emitDeclarationOnly", "--outDir", `dist/${format}`],
+        }),
       ],
     };
   });

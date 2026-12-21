@@ -72,7 +72,6 @@
     "@next/eslint-plugin-next": {
       "fast-glob": "$fast-glob"
     },
-    "serialize-javascript": "^7.1.3",
     "js-cookie": "^3.0.8",
     "postcss": "^8.5.18",
     "@types/node": "^22",

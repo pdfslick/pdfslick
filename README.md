@@ -301,7 +301,7 @@ Use the Node version in `.nvmrc` and the npm version in the root `package.json`.
 - `npm run build` creates production packages and demo sites.
 - `npm run test:packages` checks the built packages for worker files, viewer styles and standalone browser exports.
 
-Core and React use Vite library mode. Development watches the ESM builds. Production also builds standalone UMD bundles with their own PDF.js workers. Solid still uses its Rollup preset. To rebuild just Core and React, run `npm run build -- --filter=@pdfslick/react` from the root.
+All three packages use Vite library mode. Core and React build ESM for development and add standalone UMD bundles with their own PDF.js workers for production. Solid builds ESM and CommonJS together and ships JSX source. To rebuild Solid and Core, run `npm run build -- --filter=@pdfslick/solid` from the root.
 
 To check one workspace and its dependencies, run `npm run typecheck -- --filter=@pdfslick/react` or substitute another workspace name.
 

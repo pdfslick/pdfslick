@@ -25,6 +25,36 @@ test("each bundle that initializes PDF.js ships the matching worker", () => {
   );
 });
 
+test("Solid ships ESM, CommonJS, JSX and declarations with Core re-exports", () => {
+  const { main, module, types } = JSON.parse(read("solid/package.json"));
+  const esm = read(`solid/${module}`);
+  assert.match(esm, /export \* from ["']@pdfslick\/core["']/);
+  assert.match(esm, /from ["']solid-js["']/);
+  assert.match(esm, /from ["']@solidjs\/web["']/);
+  assert.match(read("solid/dist/source/PDFSlickViewer.jsx"), /<div/);
+  assert.match(
+    read(`solid/${types}`),
+    /export \* from ["']\.\/usePDFSlick["']/,
+  );
+
+  // Only the template factory runs when the browser bundle is imported.
+  const dependencies = {
+    "@pdfslick/core": { PDFSlick: class {} },
+    "@solidjs/web": { template: () => () => {} },
+    "solid-js": {},
+    "@solid-primitives/resize-observer": {},
+  };
+  const exports = {};
+  runInNewContext(read(`solid/${main}`), {
+    exports,
+    module: { exports },
+    require: (id) => dependencies[id],
+  });
+  assert.equal(exports.PDFSlick, dependencies["@pdfslick/core"].PDFSlick);
+  assert.equal(typeof exports.PDFSlickThumbnails, "function");
+  assert.equal(typeof exports.usePDFSlick, "function");
+});
+
 test("viewer CSS is self-contained and leaves the host color scheme alone", () => {
   const css = read("core/dist/pdf_viewer.css");
   assert.match(css, /\.pdfViewer\b/);

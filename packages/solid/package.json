@@ -42,25 +42,15 @@
   "license": "MIT",
   "scripts": {
     "lint": "eslint .",
-    "build": "rollup -c --environment NODE_ENV:production && tsc --emitDeclarationOnly && node ../../tooling/copy-viewer-css.mjs",
-    "devdev": "rollup -c && tsc --emitDeclarationOnly && node ../../tooling/copy-viewer-css.mjs",
-    "dev": "concurrently \"rollup -c -w\" \"wait-on ./dist && node ../../tooling/copy-viewer-css.mjs\"",
+    "build": "vite build",
+    "devdev": "vite build",
+    "dev": "vite build --watch --mode development",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@babel/core": "^7.28.5",
-    "@babel/preset-env": "^7.28.5",
-    "@babel/preset-typescript": "^7.28.5",
-    "@rollup/plugin-babel": "^6.1.0",
-    "@rollup/plugin-commonjs": "^29.0.0",
-    "@types/babel__core": "^7.20.5",
-    "babel-preset-solid": "^2.0.0-rc.2",
-    "concurrently": "^9.2.4",
-    "merge-anything": "^6.0.6",
-    "rollup": "^4.34.8",
-    "rollup-preset-solid": "^3.0.0",
-    "solid-js": "^2.0.0",
-    "wait-on": "^9.0.3"
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.0",
+    "solid-js": "^2.0.0"
   },
   "peerDependencies": {
     "@solidjs/web": "^2.0.0",
@@ -72,13 +62,5 @@
   },
   "publishConfig": {
     "provenance": true
-  },
-  "rollup": {
-    "globals": {
-      "zustand": "zustand",
-      "@pdfslick/core": "PDFSlickCore",
-      "@solid-primitives/resize-observer": "SolidResizeObserver"
-    },
-    "name": "PDFSlickSolid"
   }
 }

@@ -2,7 +2,9 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "jsxImportSource": "@solidjs/web",
-    "outDir": "dist/types",
+    "target": "ESNext",
+    "outDir": "dist/source",
+    "declarationDir": "dist/types",
     "lib": ["ES2022", "DOM"],
     "jsx": "preserve"
   },
