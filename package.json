@@ -28,14 +28,14 @@
   ],
   "workspaces": [
     "apps/*",
-    "packages/*",
-    "config/*"
+    "packages/*"
   ],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "eslint .",
     "typecheck": "turbo run typecheck",
+    "test:lint": "node --test tooling/next-lint.test.cjs",
     "test:packages": "node --test tooling/packages.test.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "changeset": "changeset",
@@ -56,7 +56,6 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-svelte": "^3.22.0",
     "eslint-plugin-turbo": "^2.10.9",
-    "fast-glob": "file:./config/eslint-glob",
     "globals": "^14.0.0",
     "npm-check-updates": "^17.1.15",
     "prettier": "latest",
@@ -69,19 +68,11 @@
     "npm": ">=11.13.0"
   },
   "overrides": {
-    "@next/eslint-plugin-next": {
-      "fast-glob": "$fast-glob"
+    "next": {
+      "postcss": "^8.5.35"
     },
-    "js-cookie": "^3.0.8",
-    "postcss": "^8.5.18",
-    "@types/node": "^22",
-    "shell-quote": "^1.12.0",
-    "read-yaml-file": "^2.1.0",
-    "js-yaml": "^4.3.2",
-    "form-data": "^4.0.6",
-    "sharp": "^0.35.5",
     "@tailwindcss/typography": {
-      "postcss-selector-parser": "^7.1.6"
+      "postcss-selector-parser": "^7.1.8"
     }
   },
   "publishConfig": {
