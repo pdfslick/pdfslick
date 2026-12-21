@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { shallow } from "zustand/shallow";
 import clsx from "clsx";
 import { VscChevronLeft, VscChevronRight } from "react-icons/vsc";
@@ -42,11 +42,13 @@ export default function Document({
     shallow
   );
 
+  const initialized = useRef(false);
   useEffect(() => {
-    if (isDocumentLoaded && setInitial) {
+    if (isDocumentLoaded && setInitial && !initialized.current) {
+      initialized.current = true;
       setDoc(doc);
     }
-  }, [isDocumentLoaded]);
+  }, [isDocumentLoaded, setInitial, doc, setDoc]);
 
   return (
     <div>

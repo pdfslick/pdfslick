@@ -31,6 +31,7 @@ yarn-error.log*
 
 # turbo
 .turbo
+*.tsbuildinfo
 
 # Cloudflare local development state
 .wrangler/

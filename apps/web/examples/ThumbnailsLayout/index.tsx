@@ -40,7 +40,7 @@ const ThumbnailsLayout = ({ pdfFilePath }: ThumbnailsLayoutProps) => {
     if (open) {
       pdfSlick?.viewer.update();
     }
-  }, [open]);
+  }, [open, pdfSlick?.viewer]);
 
   return (
     <>
@@ -75,6 +75,7 @@ const ThumbnailsLayout = ({ pdfFilePath }: ThumbnailsLayoutProps) => {
                 {src && (
                   <img
                     src={src}
+                    alt={`Page ${pageLabel ?? pageNumber}`}
                     width={width}
                     height={height}
                     className={clsx("h-full w-full object-cover object-center")}

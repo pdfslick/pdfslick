@@ -13,6 +13,7 @@ import {
     RenderingCancelledException,
     AnnotationEditorParamsType
 } from "pdfjs-dist";
+import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url&no-inline";
 import type { DocumentInitParameters } from "pdfjs-dist/types/src/display/api";
 import {
     EventBus,
@@ -62,10 +63,7 @@ export type PDFException =
     | InvalidPDFException
     | RenderingCancelledException;
 
-GlobalWorkerOptions.workerSrc = new URL(
-    'pdfjs-dist/build/pdf.worker.min.mjs',
-    import.meta.url
-).toString();
+GlobalWorkerOptions.workerSrc = workerUrl;
 
 const US_PAGE_NAMES = {
     "8.5x11": "Letter",

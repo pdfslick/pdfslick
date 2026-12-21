@@ -1,4 +1,4 @@
-// @ts-nocheck
+// @ts-nocheck -- Vendored Prism grammars extend language definitions at runtime.
 import { Prism } from "prism-react-renderer";
 
 /**

@@ -31,7 +31,6 @@ const tags: Record<string, any> = {
       caption: string;
     }) => (
       <figure>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} />
         <figcaption>{caption}</figcaption>
       </figure>

@@ -58,6 +58,6 @@ export default function usePinPlacement({ usePDFSlickStore, pinColor, isInteract
         };
         container.addEventListener("click", onClick);
         return () => container.removeEventListener("click", onClick);
-    }, [pdfSlick, mode, isInteracting, onBackgroundClick, onPinPlaced]);
+    }, [pdfSlick, mode, pinColor, isInteracting, onBackgroundClick, onPinPlaced]);
 
 }

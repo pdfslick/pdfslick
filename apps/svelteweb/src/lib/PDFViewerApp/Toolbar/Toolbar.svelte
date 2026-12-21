@@ -8,19 +8,13 @@
 	import InkMenu from './InkMenu.svelte';
 	import DocumentInfo from './DocumentInfo.svelte';
 
-	let wantedPageNumber: number | string = $state(1);
+	let wantedPageNumber: number | string = $derived($pdfSlickStore?.pageNumber ?? 1);
 	let isDocumentInfoOpen = $state(false);
 	let openPdfFileRef: HTMLInputElement;
-
-	let currentPageNumber = $derived($pdfSlickStore?.pageNumber ?? 1);
-
-	$effect(() => {
-		wantedPageNumber = currentPageNumber;
-	});
 </script>
 
 <div
-	class={`w-full h-9 flex items-center justify-between bg-slate-50 border-b border-b-slate-300 shadow-xs text-xs select-none sticky top-0 backdrop-blur-sm z-30`}
+	class="w-full h-9 flex items-center justify-between bg-slate-50 border-b border-b-slate-300 shadow-xs text-xs select-none sticky top-0 backdrop-blur-sm z-30"
 >
 	<div class="px-1 flex items-center space-x-1">
 		<button

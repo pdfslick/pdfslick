@@ -1,39 +1,50 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "globalDependencies": [
-    "**/.env.*local"
+    "**/.env.*local",
+    "eslint.config.mjs",
+    "tooling/**",
+    "tsconfig.base.json",
+    "packages/tsconfig.json"
   ],
-  "globalEnv": [
-    "NODE_ENV"
-  ],
+  "globalEnv": ["NODE_ENV"],
   "tasks": {
     "build": {
-      "dependsOn": [
-        "^build"
-      ],
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "web#build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "out/**"]
+    },
+    "svelteweb#build": {
+      "dependsOn": ["^build"],
       "outputs": [
-        "dist/**",
-        ".next/**",
-        "!.next/cache/**"
+        ".svelte-kit/cloudflare/**",
+        ".svelte-kit/cloudflare-tmp/**",
+        ".svelte-kit/output/**"
       ]
     },
-    "lint": {
-      "outputs": []
-    },
-    "devdev": {
-      "dependsOn": ["^devdev"],
-      "outputs": [
-        "dist/**"
-      ],
-      "cache": false
+    "typecheck": {
+      "dependsOn": ["^build"]
     },
     "dev": {
-      "dependsOn": [
-        "^devdev"
-      ],
-      "outputs": [
-        "dist/**"
-      ],
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
+    },
+    "@pdfslick/core#dev": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "persistent": true
+    },
+    "@pdfslick/react#dev": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "persistent": true
+    },
+    "@pdfslick/solid#dev": {
+      "dependsOn": ["build"],
       "cache": false,
       "persistent": true
     }

@@ -40,9 +40,9 @@
 			<DropdownMenu.Group>
 				<DropdownMenu.GroupHeading>Color</DropdownMenu.GroupHeading>
 				<div class="flex flex-col gap-1 p-2">
-					{#each colorStrengths as s}
+					{#each colorStrengths as s (s)}
 						<div class="flex gap-1">
-							{#each colorNames as name}
+							{#each colorNames as name (name)}
 								<DropdownMenu.Item
 									class="p-2 cursor-pointer block rounded-full origin-center border border-transparent hover:scale-125 hover:border-blue-300 focus:ring-0 focus:outline-hidden focus:scale-125 focus:border-blue-300"
 									style={`background-color: ${colors[name][s]}`}

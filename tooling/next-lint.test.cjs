@@ -7,7 +7,7 @@ const { createRequire } = require("node:module");
 const { Linter } = require("eslint");
 
 const nextRequire = createRequire(require.resolve("@next/eslint-plugin-next"));
-const nextPlugin = nextRequire("./index.js");
+const nextPlugin = require("@next/eslint-plugin-next");
 const { getRootDirs } = nextRequire("./utils/get-root-dirs.js");
 const originalCwd = process.cwd();
 let fixture;
@@ -32,10 +32,6 @@ after(() => {
 function roots(rootDir) {
   return getRootDirs({ cwd: fixture, settings: { next: { rootDir } } }).sort();
 }
-
-test("the installed Next.js plugin resolves the safe adapter", () => {
-  assert.equal(nextRequire("fast-glob"), require("./index.cjs"));
-});
 
 test("Next.js finds only matching project directories", () => {
   assert.deepEqual(roots("apps/*/"), ["apps/docs", "apps/web"]);

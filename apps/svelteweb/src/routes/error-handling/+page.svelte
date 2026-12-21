@@ -5,7 +5,7 @@
 	/**
 	 * Load non-existing pdf doc that errors out
 	 */
-	export let url = '/pdfs/non_existing.pdf';
+	const url = '/pdfs/non_existing.pdf';
 
 	let container: HTMLDivElement;
 	let pdfSlick: PDFSlick;

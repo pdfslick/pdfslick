@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useMeasure, useDebounce } from "./hooks";
-import type { TUsePDFSlickStore } from "./";
+import type { TUsePDFSlickStore } from "./usePDFSlick";
 
 export type PDFSlickThumbProps = {
   pageNumber: number;

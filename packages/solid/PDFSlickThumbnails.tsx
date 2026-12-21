@@ -1,7 +1,7 @@
 import { For, createSignal, createEffect, Accessor } from "solid-js";
 import { JSX, Portal } from "@solidjs/web";
 import { createElementSize } from "@solid-primitives/resize-observer";
-import type { PDFSlick, PDFSlickState } from "@pdfslick/solid";
+import type { PDFSlick, PDFSlickState } from "@pdfslick/core";
 
 export type PDFSlickThumbProps = {
   pageNumber: number;

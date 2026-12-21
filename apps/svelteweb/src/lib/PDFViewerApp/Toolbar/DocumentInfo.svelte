@@ -199,8 +199,7 @@
 								{#if !$pdfSlickStore?.pageSize}
 									<span class="text-xs text-gray-500">N/A</span>
 								{:else}
-									{$pdfSlickStore?.pageSize?.width} x{' '}
-									{$pdfSlickStore?.pageSize?.height}{' '}
+									{$pdfSlickStore?.pageSize?.width} x {$pdfSlickStore?.pageSize?.height}
 									{$pdfSlickStore?.pageSize?.unit} (
 									{$pdfSlickStore?.pageSize?.name ? $pdfSlickStore?.pageSize?.name + ', ' : ''}
 									{$pdfSlickStore?.pageSize?.orientation})

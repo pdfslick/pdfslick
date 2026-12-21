@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, RefCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, RefCallback, useMemo, useRef } from "react";
 import { StoreApi } from "zustand";
 import { useStoreWithEqualityFn } from "zustand/traditional";
 import { create, PDFSlick } from "@pdfslick/core";
@@ -60,13 +60,14 @@ export function createStore(store: StoreApi<PDFSlickState>) {
 export const usePDFSlick: TUsePDFSlick = (url, options) => {
   const [isDocumentLoaded, setIsDocumentLoaded] = useState(false);
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
-  const [thumbs, setThumbs] = useState<HTMLDivElement | null>(null);
+  const thumbs = useRef<HTMLDivElement | null>(null);
+  const loadOptions = useRef(options);
   const [error, setError] = useState<PDFException | null>(null);
 
   const store = useMemo<StoreApi<PDFSlickState>>(() => create(), []);
   const usePDFSlickStore = useMemo<TUsePDFSlickStore>(
     () => createStore(store),
-    []
+    [store]
   );
 
   const viewerRef = useCallback((node: HTMLDivElement) => {
@@ -75,17 +76,21 @@ export const usePDFSlick: TUsePDFSlick = (url, options) => {
     }
   }, []);
 
-  const thumbsRef = useCallback((node: HTMLDivElement) => {
-    if (node !== null) {
-      setThumbs(node);
-    }
+  const thumbsRef = useCallback((node: HTMLDivElement | null) => {
+    thumbs.current = node;
   }, []);
+
+  // Inline options and late thumbnail mounts must not recreate a loaded viewer.
+  useEffect(() => {
+    loadOptions.current = options;
+  }, [options]);
 
   useEffect(() => {
     if (url && container) {
+      const options = loadOptions.current;
       const pdfSlick = new PDFSlick({
         container,
-        thumbs: thumbs!,
+        thumbs: thumbs.current ?? undefined,
         store,
         options,
         onError: (err) => setError(err),
@@ -96,9 +101,7 @@ export const usePDFSlick: TUsePDFSlick = (url, options) => {
       });
       store.setState({ pdfSlick });
     }
-
-    return () => {};
-  }, [url, container]);
+  }, [url, container, store]);
 
   return {
     isDocumentLoaded,

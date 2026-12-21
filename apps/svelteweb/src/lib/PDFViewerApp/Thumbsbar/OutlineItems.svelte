@@ -6,7 +6,7 @@
 	export let outline: TPDFDocumentOutline | null;
 </script>
 
-{#each outline ?? [] as item, ix}
+{#each outline ?? [] as item, ix (item)}
 	<ul class="w-full">
 		{#if item.items && item.items?.length > 0}
 			<li class="relative p-1 py-px">
