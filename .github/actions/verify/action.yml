@@ -1,0 +1,61 @@
+name: Verify PDFSlick
+description: Install the workspace, check the source and test the production builds
+
+inputs:
+  node-version:
+    description: Node.js version to use instead of .nvmrc
+    default: ""
+  npm-version:
+    description: npm version to use instead of the root packageManager version
+    default: ""
+  cache:
+    description: Enable npm download caching for pull requests
+    default: "false"
+  registry-url:
+    description: Registry to configure for npm trusted publishing
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: ${{ inputs.node-version }}
+        node-version-file: ${{ inputs.node-version == '' && '.nvmrc' || '' }}
+        registry-url: ${{ inputs.registry-url }}
+        package-manager-cache: ${{ inputs.cache }}
+    - name: Set up npm
+      shell: bash
+      env:
+        NPM_VERSION: ${{ inputs.npm-version }}
+      run: |
+        if [[ -z "$NPM_VERSION" ]]; then
+          NPM_VERSION=$(node -p "require('./package.json').packageManager.split('@')[1]")
+        fi
+        npm install --global "npm@$NPM_VERSION"
+        hash -r
+        node --version
+        installed=$(npm --version)
+        echo "npm $installed"
+        [[ "$installed" == "$NPM_VERSION" ]]
+    - name: Install dependencies
+      shell: bash
+      run: npm ci --no-fund --no-audit
+    - name: Lint
+      shell: bash
+      run: npm run lint -- --max-warnings=0
+    - name: Test lint rules
+      shell: bash
+      run: npm run test:lint
+    - name: Type-check workspaces
+      shell: bash
+      run: npm run typecheck
+    - name: Build packages and sites
+      shell: bash
+      run: npm run build
+    - name: Test package outputs
+      shell: bash
+      run: npm run test:packages
+    - name: Test static site
+      shell: bash
+      run: npm run test:web

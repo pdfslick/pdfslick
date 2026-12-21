@@ -311,6 +311,25 @@ All three packages use Vite 8 library mode. Core and React watch ESM during deve
 
 To check one workspace and its dependencies, run `npm run typecheck -- --filter=@pdfslick/react` or substitute another workspace name.
 
+### Continuous integration
+
+Pull requests run the [shared checks](.github/actions/verify/action.yml) with the repository defaults and the minimum supported Node 22 and 24 versions. Node 22.20.0 uses npm 11.13.0. The other jobs use the npm version in `package.json`. The default job also runs `npm audit --audit-level=high`.
+
+To reproduce the default checks from a clean checkout, run the following commands at the repository root.
+
+```sh
+npm ci --no-fund --no-audit
+npm run lint -- --max-warnings=0
+npm run test:lint
+npm run typecheck
+npm run build
+npm run test:packages
+npm run test:web
+npm audit --audit-level=high
+```
+
+Pushes to `main` run the shared checks before deploying the three sites to Cloudflare Pages. Publishing a GitHub release runs the same checks before publishing packages to npm. Keep the filename `publish_packages_to_npm.yml` in sync with the npm trusted publisher settings.
+
 ### Dependency override
 
 `@tailwindcss/typography` 0.5.20 pins `postcss-selector-parser` 6.0.10. The root `package.json` overrides it with the [patched 7.x line](https://github.com/advisories/GHSA-rj75-hqrm-r3gf) shared with the other CSS tools.
