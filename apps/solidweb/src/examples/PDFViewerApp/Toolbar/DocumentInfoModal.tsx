@@ -1,5 +1,5 @@
-import { onMount, type Accessor, onCleanup } from "solid-js";
-import { Portal } from "solid-js/web";
+import { createEffect, type Accessor } from "solid-js";
+import { Portal } from "@solidjs/web";
 import { type PDFSlickState } from "@pdfslick/solid";
 
 function formatBytes(bytes: number, decimals: number) {
@@ -30,29 +30,34 @@ export default function DocumentInfoModal(props: DocumentInfoModalProps) {
     }
   };
 
-  onMount(() => {
-    document.addEventListener("click", handleClick);
-  });
-
-  onCleanup(() => {
-    document.removeEventListener("click", handleClick);
-  });
+  createEffect(
+    () => props.isOpen(),
+    (open) => {
+      if (!open) return;
+      document.addEventListener("click", handleClick);
+      return () => document.removeEventListener("click", handleClick);
+    },
+  );
   return (
     <Portal>
       <div
         ref={wrapperRef}
-        class="relative"
-        classList={{
-          "opacity-0 invisible z-0 delay-300": !props.isOpen(),
-          "opacity-100 visible z-10 delay-0 duration-0": props.isOpen(),
-        }}
+        class={[
+          "relative",
+          {
+            "opacity-0 invisible z-0 delay-300": !props.isOpen(),
+            "opacity-100 visible z-10 delay-0 duration-0": props.isOpen(),
+          },
+        ]}
       >
         <div
-          class="fixed inset-0 bg-black/5 backdrop-blur-xs"
-          classList={{
-            "ease-out duration-300 opacity-100": props.isOpen(),
-            "ease-in duration-200 opacity-0": !props.isOpen(),
-          }}
+          class={[
+            "fixed inset-0 bg-black/5 backdrop-blur-xs",
+            {
+              "ease-out duration-300 opacity-100": props.isOpen(),
+              "ease-in duration-200 opacity-0": !props.isOpen(),
+            },
+          ]}
           onClick={() => props.closeModal()}
         />
 
@@ -60,11 +65,13 @@ export default function DocumentInfoModal(props: DocumentInfoModalProps) {
           <div class="flex min-h-full items-center justify-center p-4 text-center">
             <div
               ref={ref}
-              class="w-full max-w-lg transform overflow-hidden rounded-xs border border-slate-300 bg-white py-6 text-left align-middle shadow-xs transition-all"
-              classList={{
-                "ease-out duration-300 opacity-100 scale-100": props.isOpen(),
-                "ease-in duration-200 opacity-0 scale-95": !props.isOpen(),
-              }}
+              class={[
+                "w-full max-w-lg transform overflow-hidden rounded-xs border border-slate-300 bg-white py-6 text-left align-middle shadow-xs transition-all",
+                {
+                  "ease-out duration-300 opacity-100 scale-100": props.isOpen(),
+                  "ease-in duration-200 opacity-0 scale-95": !props.isOpen(),
+                },
+              ]}
             >
               <h3 class="text-lg font-medium leading-6 text-gray-900 px-6 pb-4">
                 Document Properties
@@ -225,7 +232,7 @@ export default function DocumentInfoModal(props: DocumentInfoModalProps) {
                 <button
                   type="button"
                   class="inline-flex justify-center rounded-sm border border-transparent bg-slate-100 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-200 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-                  onClick={props.closeModal}
+                  onClick={() => props.closeModal()}
                 >
                   Close
                 </button>

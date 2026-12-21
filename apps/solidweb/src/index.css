@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 
-@plugin '@kobalte/tailwindcss';
+@custom-variant ui-expanded (&[data-expanded]);
+@custom-variant ui-highlighted (&[data-highlighted]);
+@custom-variant ui-not-highlighted (&:not([data-highlighted]));
+@custom-variant ui-disabled (&[data-disabled]);
+@custom-variant ui-not-disabled (&:not([data-disabled]));
 
 @source './**/*.{js,ts,jsx,tsx,css,md,mdx,html,json,scss}';
 

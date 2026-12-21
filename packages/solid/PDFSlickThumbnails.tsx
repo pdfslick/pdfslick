@@ -27,7 +27,7 @@ export type PDFSlickThumbnailsContainerProps = {
   }: PDFSlickThumbProps) => JSX.Element;
   thumbsRef: (instance: HTMLElement) => void;
   store: PDFSlickState;
-  pdfSlick: Accessor<PDFSlick | null>
+  pdfSlick: Accessor<PDFSlick | null>;
   class?: string;
   classList?: Record<string, boolean>;
 };
@@ -37,12 +37,15 @@ export function PDFSlickThumbnails(props: PDFSlickThumbnailsContainerProps) {
   const size = createElementSize(resizeRef);
 
   createEffect(
-    () => ({ width: size.width, heigh: size.height }),
-    (width, height) => {
-      if (width && height) {
-        props.pdfSlick()?.forceRendering();
-      }
-    });
+    () => ({
+      width: size.width,
+      height: size.height,
+      pdfSlick: props.pdfSlick(),
+    }),
+    ({ width, height, pdfSlick }) => {
+      if (width && height) pdfSlick?.forceRendering();
+    },
+  );
 
   return (
     <div
@@ -57,19 +60,10 @@ export function PDFSlickThumbnails(props: PDFSlickThumbnailsContainerProps) {
         inset: 0,
       }}
     >
-      <For each={Array.from(props.store.thumbnailViews)}>
-        {([pageNumber, view]) => (
+      <For each={Array.from(props.store.thumbnailViews.values())}>
+        {(view) => (
           <Portal mount={view.div}>
-            {props.children({
-              pageNumber,
-              width: view.canvasWidth,
-              height: view.canvasHeight,
-              scale: view.scale,
-              src: view?.src ?? null,
-              rotation: view.rotation,
-              pageLabel: view.pageLabel,
-              loaded: view.loaded,
-            })}
+            {props.children(props.store.thumbnails.get(view.id)!)}
           </Portal>
         )}
       </For>

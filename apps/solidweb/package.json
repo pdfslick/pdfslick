@@ -11,27 +11,28 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@kobalte/tailwindcss": "^0.9.0",
+    "@solidjs/vite-plugin": "^3.0.1",
     "@tailwindcss/aspect-ratio": "^0.4.2",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/postcss": "^4.0.9",
     "@tailwindcss/vite": "^4.0.9",
     "@types/d3-drag": "^3.0.7",
     "@types/d3-selection": "^3.0.11",
+    "esbuild": "^0.28.2",
     "postcss": "^8.5.3",
     "tailwindcss": "^4.0.9",
     "typescript": "5.7.3",
-    "vite": "^6.2.0",
-    "vite-plugin-solid": "^2.11.5"
+    "vite": "^8.4.5"
   },
   "dependencies": {
-    "@kobalte/core": "^0.13.9",
+    "@kobalte/core": "^2.1.1",
     "@pdfslick/solid": "^4.0.3",
-    "@solid-primitives/resize-observer": "^2.1.0",
+    "@solid-primitives/resize-observer": "^4.1.2",
+    "@solidjs/web": "^2.0.0",
     "d3-drag": "^3.0.0",
     "d3-selection": "^3.0.0",
-    "solid-icons": "1.1.0",
-    "solid-js": "^1.9.5"
+    "solid-icons": "^2.0.0",
+    "solid-js": "^2.0.0"
   },
   "type": "module"
 }

@@ -1,6 +1,7 @@
-import { Component, ComponentProps, createSignal, JSX } from 'solid-js';
+import { Component, createSignal } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 
-interface ToggleSwitchProps extends Omit<ComponentProps<'button'>, 'onClick' | 'onChange'> {
+interface ToggleSwitchProps extends Omit<JSX.IntrinsicElements['button'], 'onClick' | 'onChange'> {
   /** Initial enabled state */
   enabled?: boolean;
   /** Callback function when toggle state changes */
@@ -18,7 +19,6 @@ const ToggleSwitch: Component<ToggleSwitchProps> = (props) => {
     onChange,
     label,
     class: className,
-    classList,
     ...buttonProps
   } = props;
 
@@ -48,12 +48,9 @@ const ToggleSwitch: Component<ToggleSwitchProps> = (props) => {
         ${props.disabled ? 'opacity-50 cursor-not-allowed' : ''}
         ${className || ''}
       `}
-      classList={{
-        ...classList,
-      }}
       role="switch"
-      aria-checked={isEnabled()}
-      aria-disabled={props.disabled}
+      aria-checked={isEnabled() ? "true" : "false"}
+      aria-disabled={props.disabled ? "true" : "false"}
     >
       <span class="sr-only">{label || 'Toggle switch'}</span>
       <span

@@ -1,7 +1,7 @@
-import { JSXElement } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type TooltipProps = {
-  children: JSXElement;
+  children: JSX.Element;
   position?: "bottom" | "right";
   alignX?: "center" | "right" | "left";
 };
@@ -14,7 +14,7 @@ const Tooltip = ({
   return (
     <div
       role="tooltip"
-      classList={{
+      class={{
         "absolute z-10 inline-block text-xs transition-opacity duration-300":
           true,
         "rounded-xs shadow-sm opacity-0 invisible": true,
@@ -32,7 +32,7 @@ const Tooltip = ({
       <div class="px-2 py-1.5">{children}</div>
       {position === "right" && (
         <div
-          classList={{
+          class={{
             "absolute w-[6px] h-[6px] bg-inherit invisible -left-[8px] top-1/2 -mt-[4px]":
               true,
             "before:absolute before:w-[6px] before:h-[6px] before:bg-inherit before:visible before:rotate-45 before:content-['']":
@@ -51,7 +51,7 @@ const Tooltip = ({
 
       {position === "bottom" && (
         <div
-          classList={{
+          class={{
             "absolute w-[6px] h-[6px] bg-inherit invisible -top-[5px]": true,
             "before:absolute before:w-[6px] before:h-[6px] before:bg-inherit before:visible before:rotate-45 before:content-['']":
               true,

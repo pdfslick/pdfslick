@@ -1,12 +1,11 @@
 /* eslint-disable react/jsx-key */
 import { VsChevronDown } from "solid-icons/vs";
-import { TbHighlight } from 'solid-icons/tb'
+import { TbOutlineHighlight } from 'solid-icons/tb'
 import { AnnotationEditorType, AnnotationEditorParamsType } from "pdfjs-dist";
-import { default as colors, colorNames, colorStrengths } from "../colors";
-import { DropdownMenu } from "@kobalte/core";
+import * as DropdownMenu from "@kobalte/core/dropdown-menu";
 import { type PDFSlickState } from "@pdfslick/solid";
 import ToggleSwitch from "./ToggleSwitch";
-import { createEffect, createSignal } from "solid-js";
+import { createMemo } from "solid-js";
 
 type THighlightMenuProps = {
     store: PDFSlickState;
@@ -28,14 +27,9 @@ const HighlightMenu = ({ store }: THighlightMenuProps) => {
     const isHighlightMode = () =>
         store.annotationEditorMode === AnnotationEditorType.HIGHLIGHT;
 
-    const [highlightColors, setHighlightColors] = createSignal([] as { name: string, color: string }[])
-
-    createEffect(() => {
-        if (highlightColors.length < 1 && store.pdfSlick) {
-            const colors = parseHighlightColors(store.pdfSlick?.annotationEditorHighlightColors)
-            setHighlightColors(colors)
-        }
-    })
+    const highlightColors = createMemo(() =>
+        parseHighlightColors(store.pdfSlick?.annotationEditorHighlightColors)
+    );
 
     return (
         <div
@@ -50,7 +44,7 @@ const HighlightMenu = ({ store }: THighlightMenuProps) => {
                     store.pdfSlick?.setAnnotationEditorMode(mode);
                 }}
             >
-                <TbHighlight class="w-4 h-4" />
+                <TbOutlineHighlight class="w-4 h-4" />
             </button>
 
             <DropdownMenu.Root modal={false}>
@@ -143,12 +137,11 @@ const HighlightMenu = ({ store }: THighlightMenuProps) => {
                             >
                                 <label for="editorHighlightShowAll" class="editorParamsLabel" data-l10n-id="pdfjs-editor-highlight-show-all-button-label">Show all</label>
                                 <div class="w-full flex flex-1 items-center">
-                                    <ToggleSwitch id="editorHighlightShowAll" enabled={true} onClick={(e) => {
-                                        const ariaChecked = e.currentTarget.getAttribute("aria-checked");
+                                    <ToggleSwitch id="editorHighlightShowAll" enabled={true} onChange={(enabled) => {
                                         store.pdfSlick?.setAnnotationEditorParams([
                                             {
                                                 type: AnnotationEditorParamsType.HIGHLIGHT_SHOW_ALL,
-                                                value: ariaChecked == "true",
+                                                value: enabled,
                                             },
                                         ]);
                                     }} />
