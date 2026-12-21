@@ -43,3 +43,6 @@ jobs:
       - name: Audit dependencies
         if: matrix.node == ''
         run: npm audit --audit-level=high
+      - name: Check standalone Pages builds
+        if: matrix.node == ''
+        run: bash .github/scripts/prepare-sites.sh

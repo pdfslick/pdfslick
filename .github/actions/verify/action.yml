@@ -11,9 +11,6 @@ inputs:
   cache:
     description: Enable npm download caching for pull requests
     default: "false"
-  registry-url:
-    description: Registry to configure for npm trusted publishing
-    default: ""
 
 runs:
   using: composite
@@ -22,7 +19,6 @@ runs:
       with:
         node-version: ${{ inputs.node-version }}
         node-version-file: ${{ inputs.node-version == '' && '.nvmrc' || '' }}
-        registry-url: ${{ inputs.registry-url }}
         package-manager-cache: ${{ inputs.cache }}
     - name: Set up npm
       shell: bash

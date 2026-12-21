@@ -326,9 +326,23 @@ npm run build
 npm run test:packages
 npm run test:web
 npm audit --audit-level=high
+RUNNER_TEMP="$(mktemp -d)" bash .github/scripts/prepare-sites.sh
 ```
 
-Pushes to `main` run the shared checks before deploying the three sites to Cloudflare Pages. Publishing a GitHub release runs the same checks before publishing packages to npm. Keep the filename `publish_packages_to_npm.yml` in sync with the npm trusted publisher settings.
+### Deployment and publishing
+
+Pushes to `main` build and test all three sites. The build bundles SvelteKit's worker with its server modules. A fresh runner in the `production` environment deploys the resulting sites to Cloudflare Pages. Only the deployment step receives Cloudflare credentials.
+
+To publish, create a stable GitHub release with a `vX.Y.Z` tag on a commit in `main` that matches the versions of Core, React and Solid. The workflow skips prereleases. A read-only job verifies the workspace and packs the libraries. A fresh runner in the `npm` environment uses Node 26's bundled npm and trusted publishing to publish the tarballs with provenance. Only that job can request an OIDC token.
+
+If a release stops midway, rerun the failed job within seven days to reuse the same tarballs. The job skips versions whose integrity matches npm and stops if the contents differ.
+
+#### Maintainer settings
+
+- In GitHub **Settings → Environments**, choose **Selected branches and tags** for each environment. Allow only the branch `main` for `production` and only tags matching `v*` for `npm`. Keep creation and modification of release tags restricted to trusted maintainers.
+- Store `CF_ACCOUNT_ID` and `CF_API_TOKEN` as `production` environment secrets. Limit the token to Pages deployment access for the target account. Remove repository-level copies once the environment secrets work.
+- In the trusted publisher settings for each npm package, use the GitHub repository `pdfslick/pdfslick`, workflow filename `publish_packages_to_npm.yml` and environment `npm`. No npm token is needed.
+- In the branch protection rule for `main`, require the GitHub Actions checks `Verify (repository defaults)`, `Verify (Node 22 / npm 11)` and `Verify (Node 24)`.
 
 ### Dependency override
 

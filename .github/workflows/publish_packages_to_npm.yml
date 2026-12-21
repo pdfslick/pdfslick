@@ -1,4 +1,5 @@
 name: Publish Packages to npmjs
+
 on:
   release:
     types: [published]
@@ -11,18 +12,100 @@ env:
   TURBO_TELEMETRY_DISABLED: 1
 
 jobs:
-  publish:
+  build:
+    if: github.event.release.prerelease == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    permissions:
-      contents: read
-      id-token: write
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - name: Require a stable release from main with matching package versions
+        shell: bash
+        run: |
+          number='(0|[1-9][0-9]*)'
+          [[ "$GITHUB_REF" =~ ^refs/tags/v$number\.$number\.$number$ ]] || {
+            echo "::error::Expected a stable vX.Y.Z release tag"
+            exit 1
+          }
+          [[ "$(git rev-parse "$GITHUB_REF^{commit}")" == "$GITHUB_SHA" ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main || {
+            echo "::error::Release commit must be on main"
+            exit 1
+          }
+          for package in core react solid; do
+            jq -e --arg name "@pdfslick/$package" --arg version "${GITHUB_REF_NAME#v}" \
+              '.name == $name and .version == $version and (.private | not)' \
+              "packages/$package/package.json" || {
+                echo "::error::$package does not match $GITHUB_REF_NAME"
+                exit 1
+              }
+          done
       - uses: ./.github/actions/verify
+      - name: Pack the tested builds
+        run: |
+          mkdir "$RUNNER_TEMP/packages"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/packages" \
+            --workspace @pdfslick/core --workspace @pdfslick/react --workspace @pdfslick/solid
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: upload
         with:
+          name: packages-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/packages/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    environment: npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      # Use Node's bundled npm for OIDC. Never install workspace dependencies here.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
           registry-url: https://registry.npmjs.org
-      - name: Publish packages via npm trusted publishing
-        run: npm run publish-packages
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          path: ${{ runner.temp }}/packages
+      - name: Verify all tarballs before publishing with npm trusted publishing
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          pending=()
+          for package in core react solid; do
+            archive="$RUNNER_TEMP/packages/pdfslick-$package-$version.tgz"
+            tar -xOzf "$archive" package/package.json |
+              jq -se --arg name "@pdfslick/$package" --arg version "$version" '
+                length == 1 and (.[0] | .name == $name and .version == $version
+                  and .publishConfig == {"provenance": true})'
+
+            # A retry may encounter a partially published release.
+            metadata="$RUNNER_TEMP/$package.json"
+            status=$(curl -sS --retry 3 -o "$metadata" -w '%{http_code}' \
+              "https://registry.npmjs.org/@pdfslick%2f$package/$version")
+            case "$status" in
+              404) pending+=("$archive") ;;
+              200)
+                digest=$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)
+                jq -e --arg digest "sha512-$digest" '.dist.integrity == $digest' "$metadata" || {
+                  echo "::error::Published $package@$version differs from this build"
+                  exit 1
+                }
+                echo "$package@$version is already published"
+                ;;
+              *) echo "::error::npm registry returned HTTP $status for $package"; exit 1 ;;
+            esac
+          done
+          for archive in "${pending[@]}"; do
+            npm publish "$archive" --ignore-scripts --access public --provenance
+          done
