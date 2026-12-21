@@ -1,4 +1,4 @@
-import { ChangeEvent, MutableRefObject, useRef, useState } from "react";
+import { ChangeEvent, useRef, useState } from "react";
 import clsx from "clsx";
 import { VscAdd } from "react-icons/vsc";
 import { type PDFSlickState } from "@pdfslick/react";
@@ -21,7 +21,7 @@ export default function MultipleDocuments() {
   );
   const [doc, setDoc] = useState<Partial<PDFSlickState> | null>(null);
 
-  const openPdfFileRef = useRef() as MutableRefObject<HTMLInputElement>;
+  const openPdfFileRef = useRef<HTMLInputElement>(null);
   const handleOpenPdfFile = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
@@ -69,7 +69,7 @@ export default function MultipleDocuments() {
           )}
         >
           <button
-            onClick={() => openPdfFileRef.current.click()}
+            onClick={() => openPdfFileRef.current?.click()}
             type="button"
             className="rounded-full bg-blue-600 p-1.5 text-white hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >

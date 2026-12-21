@@ -1,4 +1,4 @@
-import { FC } from "react";
+import type { FC } from "react";
 import clsx from "clsx";
 import {
   PDFSlick,
@@ -12,11 +12,10 @@ type OutlineProps = {
   show: boolean;
 };
 
-const renderOutlineItems: FC<{
+const OutlineItems: FC<{
   outline: TPDFDocumentOutline | null;
   pdfSlick: PDFSlick | null;
-  level?: number;
-}> = ({ outline, pdfSlick, level = 0 }) => {
+}> = ({ outline, pdfSlick }) => {
   return (
     <ul className="w-full">
       {(outline ?? []).map((item, ix) => (
@@ -46,12 +45,9 @@ const renderOutlineItems: FC<{
             </button>
           </div>
           <div className="hidden peer-checked:block pl-1">
-            {item.items?.length > 0 &&
-              renderOutlineItems({
-                outline: item.items,
-                pdfSlick,
-                level: level + 1,
-              })}
+            {item.items?.length > 0 && (
+              <OutlineItems outline={item.items} pdfSlick={pdfSlick} />
+            )}
           </div>
         </li>
       ))}
@@ -68,7 +64,7 @@ const Outline = ({ usePDFSlickStore, show }: OutlineProps) => {
       className={clsx("overflow-auto absolute inset-0", { invisible: !show })}
     >
       <div className="p-2 pl-0.5 text-slate-700 text-sm">
-        {renderOutlineItems({ outline: documentOutline, pdfSlick })}
+        <OutlineItems outline={documentOutline} pdfSlick={pdfSlick} />
       </div>
     </div>
   );

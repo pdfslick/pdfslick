@@ -1,10 +1,4 @@
-import {
-  ChangeEvent,
-  MutableRefObject,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { ChangeEvent, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import {
   VscChevronDown,
@@ -44,8 +38,7 @@ const Toolbar = ({
   onCommentSidebarToggle,
   setPinColor,
 }: TToolbarProps) => {
-  const pageNumberRef = useRef() as MutableRefObject<HTMLInputElement>;
-  const openPdfFileRef = useRef() as MutableRefObject<HTMLInputElement>;
+  const openPdfFileRef = useRef<HTMLInputElement>(null);
 
   const numPages = usePDFSlickStore((s) => s.numPages);
   const pageNumber = usePDFSlickStore((s) => s.pageNumber);
@@ -124,11 +117,10 @@ const Toolbar = ({
               }}
             >
               <input
-                ref={pageNumberRef}
                 type="text"
                 value={wantedPageNumber}
                 className="block w-12 text-right rounded-sm border border-slate-300 focus:shadow focus:border-blue-400 focus:ring-0 outline-none text-xs p-1 px-1.5 placeholder:text-gray-300 focus:placeholder:text-gray-400 placeholder:italic"
-                onFocus={() => pageNumberRef.current.select()}
+                onFocus={(event) => event.currentTarget.select()}
                 onChange={(e) => {
                   setWantedPageNumber(e.currentTarget.value);
                 }}
@@ -181,7 +173,7 @@ const Toolbar = ({
               className={clsx(
                 "enabled:hover:bg-slate-200 enabled:hover:text-black text-slate-500 disabled:text-slate-300 p-1 rounded-sm transition-all group relative focus:border-blue-400 focus:ring-0 focus:shadow outline-none border border-transparent"
               )}
-              onClick={() => openPdfFileRef.current.click()}
+              onClick={() => openPdfFileRef.current?.click()}
             >
               <VscDiffAdded className="w-4 h-4" />
               <Tooltip position="bottom">

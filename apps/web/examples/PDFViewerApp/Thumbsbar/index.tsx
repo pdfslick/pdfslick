@@ -1,4 +1,4 @@
-import { MutableRefObject, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import type { TUsePDFSlickStore } from "@pdfslick/react";
 import { select } from "d3-selection";
@@ -23,17 +23,21 @@ const Thumbsbar = ({
     "thumbnails"
   );
 
-  const containerRef = useRef() as MutableRefObject<HTMLDivElement>;
-  const resizerRef = useRef() as MutableRefObject<HTMLDivElement>;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const resizerRef = useRef<HTMLDivElement>(null);
   const [isResizing, setIsResizing] = useState(false);
   const [width, setWidth] = useState(233);
 
   useEffect(() => {
+    const container = containerRef.current;
+    const resizer = resizerRef.current;
+    if (!container || !resizer) return;
+
     let newWidth = 0;
 
     const dragResize = drag<HTMLDivElement, unknown>()
       .on("start", (e) => {
-        newWidth = containerRef.current.clientWidth;
+        newWidth = container.clientWidth;
         setIsResizing(true);
       })
       .on("drag", (e) => {
@@ -45,7 +49,10 @@ const Thumbsbar = ({
         setIsResizing(false);
       });
 
-    select(resizerRef.current).call(dragResize);
+    const handle = select(resizer).call(dragResize);
+    return () => {
+      handle.on(".drag", null);
+    };
   }, []);
 
   return (

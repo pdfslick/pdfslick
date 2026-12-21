@@ -1,5 +1,5 @@
 import type { TUsePDFSlickStore } from "@pdfslick/react";
-import { MutableRefObject, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { VscSearch, VscChevronLeft, VscChevronRight } from "react-icons/vsc";
 import Splitter from "./Splitter";
 
@@ -16,7 +16,7 @@ const SearchBar = ({ usePDFSlickStore }: SearchBarProps) => {
   const [entireWord, setEntireWord] = useState(false);
   const [term, setTerms] = useState("");
 
-  const searchRef = useRef() as MutableRefObject<HTMLInputElement>;
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const handleEscape = (e: KeyboardEvent) => {
     let handled = false;
@@ -44,7 +44,7 @@ const SearchBar = ({ usePDFSlickStore }: SearchBarProps) => {
 
   useEffect(() => {
     if (isOpen) {
-      searchRef.current.focus();
+      searchRef.current?.focus();
     } else {
       pdfSlick?.eventBus.dispatch("findbarclose", {});
     }
