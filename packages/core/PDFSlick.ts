@@ -75,6 +75,12 @@ const METRIC_PAGE_NAMES = {
     "297x420": "A3",
     "210x297": "A4",
 };
+const PAGE_NAME_KEYS: Record<string, string> = {
+    A3: "a-three",
+    A4: "a-four",
+    Letter: "letter",
+    Legal: "legal",
+};
 
 function getPageName(
     size: { width: number; height: number },
@@ -428,7 +434,7 @@ export class PDFSlick {
             height: Math.round(pageSizeInches.height * 100) / 100,
         };
         // 1in == 25.4mm; no need to round to 2 decimals for millimeters.
-        let sizeMillimeters = {
+        const sizeMillimeters = {
             width: Math.round(pageSizeInches.width * 25.4 * 10) / 10,
             height: Math.round(pageSizeInches.height * 25.4 * 10) / 10,
         };
@@ -463,47 +469,30 @@ export class PDFSlick {
             ) {
                 rawName = getPageName(intMillimeters, isPortrait, METRIC_PAGE_NAMES);
                 if (rawName) {
-                    // Update *both* sizes, computed above, to ensure that the displayed
-                    // dimensions always correspond to the detected page name.
+                    // Match the displayed dimensions to the detected page name.
                     sizeInches = {
                         width: Math.round((intMillimeters.width / 25.4) * 100) / 100,
                         height: Math.round((intMillimeters.height / 25.4) * 100) / 100,
                     };
-                    sizeMillimeters = intMillimeters;
                 }
             }
         }
 
-        const _isNonMetricLocale = true;
-
-        const [{ width, height }, unit, name, orientation] = await Promise.all([
-            _isNonMetricLocale ? sizeInches : sizeMillimeters,
-            // pdfjs-dist v6 `L10n.get(ids, args, fallback)` requires a fallback
-            // value, which is returned when the id isn't in the l10n bundle.
-            this.l10n.get(
-                `document_properties_page_size_unit_${_isNonMetricLocale ? "inches" : "millimeters"}`,
-                null,
-                _isNonMetricLocale ? "in" : "mm"
-            ),
-            rawName &&
-            this.l10n.get(
-                `document_properties_page_size_name_${rawName.toLowerCase()}`,
-                null,
-                rawName
-            ),
-            this.l10n.get(
-                `document_properties_page_size_orientation_${isPortrait ? "portrait" : "landscape"}`,
-                null,
-                isPortrait ? "portrait" : "landscape"
-            ),
+        const { width, height } = sizeInches;
+        const direction = isPortrait ? "portrait" : "landscape";
+        const nameKey = PAGE_NAME_KEYS[rawName];
+        const [unit, name, orientation] = await Promise.all([
+            this.l10n.get("pdfjs-document-properties-page-size-unit-inches"),
+            nameKey && this.l10n.get(`pdfjs-document-properties-page-size-name-${nameKey}`),
+            this.l10n.get(`pdfjs-document-properties-page-size-orientation-${direction}`),
         ]);
 
         return {
             width: width.toLocaleString(),
             height: height.toLocaleString(),
-            unit,
-            name,
-            orientation,
+            unit: unit ?? "in",
+            name: name ?? rawName,
+            orientation: orientation ?? direction,
         };
     }
 

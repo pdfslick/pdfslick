@@ -1,5 +1,12 @@
 # @pdfslick/core
 
+## 4.0.4
+
+### Patch Changes
+
+- Upgrade PDF.js to 6.5.438 and pin `pdfjs-dist` to the same version as the bundled worker. A version mismatch prevents PDFs from loading.
+- Restore access to embedded PDF attachments when PDF.js returns a Map or loads file contents separately. The viewer now lists these files and makes them available for download.
+
 ## 4.0.3
 
 ### Patch Changes
