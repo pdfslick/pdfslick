@@ -21,8 +21,6 @@ export default defineConfig(
     "**/*.tsbuildinfo",
   ]),
   turbo.configs["flat/recommended"],
-  // Next 15 probes the config file itself for the plugin. Scope its rules below.
-  { plugins: next.flatConfig.recommended.plugins },
   {
     files: ["**/*.{js,mjs,cjs}"],
     extends: [js.configs.recommended],
@@ -72,10 +70,9 @@ export default defineConfig(
   },
   {
     files: ["apps/web/**/*.{js,ts,tsx}"],
-    // When running inside apps/web, Next already uses that directory as its root.
-    settings: { next: process.cwd() === webRoot ? {} : { rootDir: webRoot } },
+    extends: [next.configs.recommended],
+    settings: { next: { rootDir: webRoot } },
     rules: {
-      ...next.flatConfig.recommended.rules,
       "@next/next/no-img-element": "off",
     },
   },

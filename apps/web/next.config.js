@@ -3,6 +3,7 @@ const withMarkdoc = require('@markdoc/next.js')
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  agentRules: false,
   output: 'export',
   images: {
     unoptimized: true,
@@ -10,10 +11,9 @@ const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md'],
   turbopack: {},
   experimental: {
+    agentUpgrade: false,
     scrollRestoration: true
   },
 }
 
-module.exports = withMarkdoc({
-  dir: process.cwd(), // Required for Turbopack file resolution
-})(nextConfig)
+module.exports = withMarkdoc()(nextConfig)

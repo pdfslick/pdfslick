@@ -37,6 +37,7 @@
     "typecheck": "turbo run typecheck",
     "test:lint": "node --test tooling/next-lint.test.cjs",
     "test:packages": "node --test tooling/packages.test.mjs",
+    "test:web": "node --test tooling/web.test.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "changeset": "changeset",
     "version-packages": "turbo run build && changeset version",
@@ -46,7 +47,7 @@
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
     "@eslint/js": "^9.39.5",
-    "@next/eslint-plugin-next": "^15.5.27",
+    "@next/eslint-plugin-next": "^16.5.3",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.76.0",
     "eslint": "^9.39.5",
@@ -68,9 +69,6 @@
     "npm": ">=11.13.0"
   },
   "overrides": {
-    "next": {
-      "postcss": "^8.5.35"
-    },
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^7.1.8"
     }
