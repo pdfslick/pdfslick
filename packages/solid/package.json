@@ -1,6 +1,6 @@
 {
   "name": "@pdfslick/solid",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "source": "./index.tsx",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
@@ -49,14 +49,14 @@
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",
     "@solidjs/web": "^2.0.0",
-    "solid-js": "^2.0.0"
+    "solid-js": "^2.0.3"
   },
   "peerDependencies": {
     "@solidjs/web": "^2.0.0",
     "solid-js": "^2.0.3"
   },
   "dependencies": {
-    "@pdfslick/core": "^4.0.4",
+    "@pdfslick/core": "^5.0.1",
     "@solid-primitives/resize-observer": "^4.0.0"
   },
   "publishConfig": {

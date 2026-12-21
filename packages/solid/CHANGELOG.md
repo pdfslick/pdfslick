@@ -1,5 +1,14 @@
 # @pdfslick/solid
 
+## 5.0.1
+
+### Patch Changes
+
+- Require `solid-js@^2.0.3` for `markRaw`, which keeps the PDF.js viewer instance out of reactive proxies. Upgrade `solid-js` if you use 2.0.0 through 2.0.2. The `@solidjs/web` peer range remains `^2.0.0`.
+- Build with Vite 8 and the Solid compiler. Keep the ESM, CommonJS, JSX and declaration paths and include a declaration for `@pdfslick/solid/dist/pdf_viewer.css`.
+- Updated dependencies
+  - @pdfslick/core@5.0.1
+
 ## 5.0.0
 
 ### Major Changes

@@ -1,6 +1,6 @@
 {
   "name": "@pdfslick/react",
-  "version": "4.0.4",
+  "version": "5.0.1",
   "source": "./index.tsx",
   "main": "dist/umd/index.js",
   "module": "dist/esm/index.js",
@@ -54,7 +54,7 @@
     "react-dom": ">=17"
   },
   "dependencies": {
-    "@pdfslick/core": "^4.0.4",
+    "@pdfslick/core": "^5.0.1",
     "use-sync-external-store": "^1.6.0",
     "zustand": "^5.0.8"
   },

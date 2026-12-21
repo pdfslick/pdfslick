@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/@changesets/config@4.0.1/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [],
+  "fixed": [["@pdfslick/core", "@pdfslick/react", "@pdfslick/solid"]],
   "linked": [],
   "access": "public",
   "baseBranch": "main",

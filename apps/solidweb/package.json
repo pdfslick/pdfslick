@@ -27,13 +27,13 @@
   },
   "dependencies": {
     "@kobalte/core": "^2.1.1",
-    "@pdfslick/solid": "^5.0.0",
+    "@pdfslick/solid": "^5.0.1",
     "@solid-primitives/resize-observer": "^4.1.2",
     "@solidjs/web": "^2.0.0",
     "d3-drag": "^3.0.0",
     "d3-selection": "^3.0.0",
     "solid-icons": "^2.0.0",
-    "solid-js": "^2.0.0"
+    "solid-js": "^2.0.3"
   },
   "type": "module"
 }

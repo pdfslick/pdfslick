@@ -1,5 +1,16 @@
 # @pdfslick/core
 
+## 5.0.1
+
+### Major Changes
+
+- Align Core, React and Solid at 5.0.1. If you depend on Core 4.x, update your dependency to `@pdfslick/core@^5.0.1`. The public API, stylesheet path, and both JavaScript entry points are unchanged.
+
+### Patch Changes
+
+- Build Core with Vite 8. Both bundles include a separate worker matching PDF.js 6.5.438. When self-hosting, keep the `pdfjs-dist/build` directory next to the bundle.
+- Include a declaration for `@pdfslick/core/dist/pdf_viewer.css` so TypeScript can check the stylesheet import.
+
 ## 4.0.4
 
 ### Patch Changes
