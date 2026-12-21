@@ -13,6 +13,14 @@ function read(path) {
   return readFileSync(new URL(path, packages), "utf8");
 }
 
+test("demo annotation tools use the same PDF.js version as Core", () => {
+  const version = core("./package.json").dependencies["pdfjs-dist"];
+  for (const app of ["web", "solidweb", "svelteweb"]) {
+    const manifest = JSON.parse(read(`../apps/${app}/package.json`));
+    assert.equal(manifest.dependencies["pdfjs-dist"], version, app);
+  }
+});
+
 test("each bundle that initializes PDF.js ships the matching worker", () => {
   const source = readFileSync(core.resolve(worker), "utf8");
   for (const dir of ["core/dist/esm", "core/dist/umd", "react/dist/umd"]) {
