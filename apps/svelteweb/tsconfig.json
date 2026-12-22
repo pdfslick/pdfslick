@@ -3,6 +3,7 @@
 	"include": ["src", "test", "*"],
 	"exclude": ["src/service-worker", "vite.config.*.timestamp-*.mjs"],
 	"compilerOptions": {
+		"allowImportingTsExtensions": true,
 		"sourceMap": true
 	}
 }

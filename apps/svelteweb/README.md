@@ -35,4 +35,4 @@ npm run build
 
 You can preview the production build with `npm run preview`.
 
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+The static adapter writes each demo route to `build/`. Cloudflare Pages serves these files directly. Keep `static/404.html` so missing PDF requests return HTTP 404 instead of the homepage.

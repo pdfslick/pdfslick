@@ -1,9 +1,10 @@
 import { fileURLToPath } from 'node:url';
-import adapter from '@sveltejs/adapter-cloudflare';
+import adapter from '@sveltejs/adapter-static';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
+import { pdfjsOutput } from '../../tooling/vite.demo.mts';
 
 export default defineConfig({
 	plugins: [
@@ -13,6 +14,11 @@ export default defineConfig({
 			preprocess: vitePreprocess()
 		})
 	],
+	environments: {
+		client: {
+			build: { rolldownOptions: { output: pdfjsOutput } }
+		}
+	},
 	server: {
 		port: 5174,
 		fs: {

@@ -19,11 +19,7 @@
     },
     "svelteweb#build": {
       "dependsOn": ["^build"],
-      "outputs": [
-        ".svelte-kit/cloudflare/**",
-        ".svelte-kit/cloudflare-tmp/**",
-        ".svelte-kit/output/**"
-      ]
+      "outputs": ["build/**", ".svelte-kit/output/**"]
     },
     "typecheck": {
       "dependsOn": ["^build"]

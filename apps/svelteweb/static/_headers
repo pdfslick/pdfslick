@@ -1,0 +1,7 @@
+/_app/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-cache
+
+/_app/immutable/*
+  ! Cache-Control
+  Cache-Control: public, immutable, max-age=31536000
