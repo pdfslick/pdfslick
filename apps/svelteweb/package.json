@@ -19,7 +19,7 @@
 	},
 	"devDependencies": {
 		"@lucide/svelte": "^1.94.0",
-		"@sveltejs/adapter-cloudflare": "^8.0.4",
+		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.0.9",
@@ -34,8 +34,7 @@
 		"tailwind-merge": "^3.0.2",
 		"tailwindcss": "^4.0.9",
 		"tailwindcss-animate": "^1.0.7",
-		"vite": "^8.4.5",
-		"wrangler": "^4.176.1"
+		"vite": "^8.4.5"
 	},
 	"dependencies": {
 		"@pdfslick/core": "^5.0.1",

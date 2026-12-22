@@ -5,15 +5,14 @@ sites="$RUNNER_TEMP/sites"
 mkdir "$sites"
 cp -R apps/web/out "$sites/web"
 cp -R apps/solidweb/dist "$sites/solid"
-
-# SvelteKit's _worker.js imports server modules outside the Pages directory.
-svelte=apps/svelteweb/.svelte-kit/cloudflare
-cp -R "$svelte" "$sites/svelte"
-rm "$sites/svelte/_worker.js"
-node_modules/.bin/wrangler pages functions build \
-  --build-output-directory "$svelte" --outdir "$sites/svelte"
+cp -R apps/svelteweb/build "$sites/svelte"
 
 test -s "$sites/web/index.html"
 test -s "$sites/solid/index.html"
-test -s "$sites/svelte/_worker.js"
-test -s "$sites/svelte/_routes.json"
+test -s "$sites/svelte/index.html"
+test -s "$sites/svelte/404.html"
+test -s "$sites/svelte/_headers"
+for page in apps/svelteweb/src/routes/*/+page.svelte; do
+  route=$(basename "$(dirname "$page")")
+  test -s "$sites/svelte/$route.html"
+done

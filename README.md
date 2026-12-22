@@ -331,7 +331,7 @@ RUNNER_TEMP="$(mktemp -d)" bash .github/scripts/prepare-sites.sh
 
 ### Deployment and publishing
 
-Pushes to `main` build and test all three sites. The build bundles SvelteKit's worker with its server modules. A fresh runner in the `production` environment deploys the resulting sites to Cloudflare Pages. Only the deployment step receives Cloudflare credentials.
+Pushes to `main` build and test all three sites. SvelteKit generates static HTML for each demo route, and PDF.js renders documents in the browser. A fresh runner in the `production` environment deploys the static sites to Cloudflare Pages. Only the deployment step receives Cloudflare credentials.
 
 To publish, create a stable GitHub release with a `vX.Y.Z` tag on a commit in `main` that matches the versions of Core, React and Solid. The workflow skips prereleases. A read-only job verifies the workspace and packs the libraries. A fresh runner in the `npm` environment uses Node 26's bundled npm and trusted publishing to publish the tarballs with provenance. Only that job can request an OIDC token.
 
