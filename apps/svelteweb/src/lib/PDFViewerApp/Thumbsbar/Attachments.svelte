@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { clsx } from 'clsx';
-	import { pdfSlickStore, tab } from '$lib/store';
+	import { pdfSlickStore, tab } from '#lib/store.js';
 </script>
 
 <div

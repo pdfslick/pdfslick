@@ -10,8 +10,7 @@ export default defineConfig({
 		tailwindcss(),
 		sveltekit({
 			adapter: adapter(),
-			preprocess: vitePreprocess(),
-			alias: { $lib: './src/lib' }
+			preprocess: vitePreprocess()
 		})
 	],
 	server: {

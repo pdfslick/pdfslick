@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { TPDFDocumentOutline } from '@pdfslick/core';
-	import { pdfSlickStore } from '$lib/store';
+	import { pdfSlickStore } from '#lib/store.js';
+	import OutlineItems from './OutlineItems.svelte';
 
-	export let level: number = 0;
-	export let outline: TPDFDocumentOutline | null;
+	let { outline }: { outline: TPDFDocumentOutline | null } = $props();
 </script>
 
 {#each outline ?? [] as item, ix (item)}
@@ -26,7 +26,7 @@
 
 					<button
 						class="flex-1 rounded text-left hover:text-slate-900 p-1 hover:bg-slate-200"
-						on:click={() => {
+						onclick={() => {
 							$pdfSlickStore?.pdfSlick?.linkService?.goToDestination(item.dest);
 						}}
 					>
@@ -34,7 +34,7 @@
 					</button>
 				</div>
 				<div class="hidden peer-checked:block pl-1">
-					<svelte:self outline={item.items} level={level + 1} />
+					<OutlineItems outline={item.items} />
 				</div>
 			</li>
 		{:else}
@@ -49,7 +49,7 @@
 					<span class="block w-6"></span>
 					<button
 						class="flex-1 rounded text-left hover:text-slate-900 p-1 hover:bg-slate-200"
-						on:click={() => {
+						onclick={() => {
 							$pdfSlickStore?.pdfSlick?.linkService?.goToDestination(item.dest);
 						}}
 					>

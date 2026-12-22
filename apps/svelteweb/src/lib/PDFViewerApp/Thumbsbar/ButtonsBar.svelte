@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { clsx } from 'clsx';
-	import { pdfSlickStore, tab, isThumbsbarOpen } from '$lib/store';
-	import Tooltip from '$lib/Tooltip.svelte';
+	import { pdfSlickStore, tab, isThumbsbarOpen } from '#lib/store.js';
+	import Tooltip from '#lib/Tooltip.svelte';
 </script>
 
 <div
@@ -15,7 +15,7 @@
 >
 	<button
 		disabled={!$pdfSlickStore?.pdfSlick}
-		on:click={() => tab.set('thumbnails')}
+		onclick={() => tab.set('thumbnails')}
 		class={clsx(
 			`flex items-center enabled:hover:bg-slate-200 enabled:hover:text-black text-slate-500 disabled:text-slate-300 p-1 rounded-sm transition-all group relative focus:border-blue-400 focus:ring-0 focus:shadow-sm outline-hidden border border-transparent`,
 			{
@@ -37,7 +37,7 @@
 				'enabled:bg-blue-100 enabled:text-black border-blue-200': $tab === 'outline'
 			}
 		)}
-		on:click={() => tab.set('outline')}
+		onclick={() => tab.set('outline')}
 	>
 		<Tooltip>
 			<p class="whitespace-nowrap">Document Outline</p>
@@ -52,7 +52,7 @@
 				'enabled:bg-blue-100 enabled:text-black border-blue-200': $tab === 'attachments'
 			}
 		)}
-		on:click={() => tab.set('attachments')}
+		onclick={() => tab.set('attachments')}
 	>
 		<Tooltip>
 			<p class="whitespace-nowrap">Attachments</p>

@@ -7,14 +7,14 @@
 	import Outline from './Outline.svelte';
 	import Thumbnails from './Thumbnails.svelte';
 	import Attachments from './Attachments.svelte';
-	import { isThumbsbarOpen } from '$lib/store';
+	import { isThumbsbarOpen } from '#lib/store.js';
 
-	export let thumbsRef: HTMLDivElement;
+	let { thumbsRef = $bindable() }: { thumbsRef: HTMLDivElement } = $props();
 
-	let isResizing: boolean = false;
-	let width = 233;
+	let isResizing = $state(false);
+	let width = $state(233);
 	let containerRef: HTMLDivElement;
-	let resizerRef;
+	let resizerRef: HTMLDivElement;
 
 	/**
 	 * Make it resizable
@@ -35,7 +35,7 @@
 				isResizing = false;
 			});
 
-		select(resizerRef!).call(dragResize);
+		select(resizerRef).call(dragResize);
 	});
 </script>
 

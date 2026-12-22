@@ -17,12 +17,8 @@
 	/**
 	 * We keep PDF Slick state portions of interest in reactive Svelte vars
 	 */
-	let pageNumber = 1;
-	let numPages = 0;
-	let scaleValue: string | undefined;
-
-	let files: FileList;
-	let handleFile: (url: string | ArrayBuffer) => Promise<void>;
+	let pageNumber = $state(1);
+	let numPages = $state(0);
 
 	onMount(async () => {
 		/**
@@ -35,49 +31,41 @@
 		 */
 		const store = create();
 
-		handleFile = async (url: string | ArrayBuffer) => {
-			// TODO: Figure out why pdfjs doesn't remove #hiddenCopyElement in _resetView()
-			// https://github.com/mozilla/pdf.js/blob/5c51d5622342261259a40fcc86b792ac2ec4bf7c/web/pdf_viewer.js#L1109
-			container.querySelector('#hiddenCopyElement')?.remove();
+		pdfSlick = new PDFSlick({
+			container,
+			store,
+			options: {
+				scaleValue: 'page-fit'
+			}
+		});
 
-			pdfSlick = new PDFSlick({
-				container,
-				store,
-				options: {
-					scaleValue: 'page-fit'
-				}
-			});
+		/**
+		 * Load the PDF document
+		 */
+		pdfSlick.loadDocument(url);
+		store.setState({ pdfSlick });
 
-			/**
-			 * Load the PDF document
-			 */
-			pdfSlick.loadDocument(url);
-			store.setState({ pdfSlick });
+		/**
+		 * Resize observer — if zoom is not an absolute numeric value, adjust the PDF accordingly
+		 */
+		RO = new ResizeObserver(() => {
+			const { scaleValue } = store.getState();
+			if (scaleValue && ['page-width', 'page-fit', 'auto'].includes(scaleValue)) {
+				pdfSlick.viewer.currentScaleValue = scaleValue;
+			}
+		});
+		RO.observe(container);
 
-			/**
-			 * Resize observer — if zoom is not an absolute numeric value, adjust the PDF accordingly
-			 */
-			RO = new ResizeObserver(() => {
-				// const { scaleValue } = store.getState();
-				if (scaleValue && ['page-width', 'page-fit', 'auto'].includes(scaleValue)) {
-					pdfSlick.viewer.currentScaleValue = scaleValue;
-				}
-			});
-
-			/**
-			 * We can subscribe to state changes, and keep values of interest as reactive Svelte vars,
-			 * or alternatively we could hook these to a Svelte store
-			 *
-			 * Also keep reference of the unsubscribe function we call on component destroy
-			 */
-			unsubscribe = store.subscribe((s) => {
-				pageNumber = s.pageNumber;
-				numPages = s.numPages;
-				scaleValue = s.scaleValue;
-			});
-		};
-
-		handleFile(url);
+		/**
+		 * We can subscribe to state changes, and keep values of interest as reactive Svelte vars,
+		 * or alternatively we could hook these to a Svelte store
+		 *
+		 * Also keep reference of the unsubscribe function we call on component destroy
+		 */
+		unsubscribe = store.subscribe((s) => {
+			pageNumber = s.pageNumber;
+			numPages = s.numPages;
+		});
 	});
 
 	onDestroy(() => {
@@ -85,20 +73,10 @@
 		RO?.disconnect();
 	});
 
-	$: {
-		if (RO && container) {
-			RO.observe(container);
-		}
-	}
-
 	const onGotoNext = () => pdfSlick?.gotoPage(Math.min(pageNumber + 1, numPages));
 	const onGotoPrevious = () => pdfSlick?.gotoPage(Math.max(pageNumber - 1, 1));
 	const zoomOut = () => pdfSlick?.decreaseScale();
 	const zoomIn = () => pdfSlick?.increaseScale();
-
-	$: if (files?.[0]) {
-		files[0].arrayBuffer().then(handleFile);
-	}
 </script>
 
 <svelte:head>
@@ -107,7 +85,10 @@
 
 <input
 	accept=".pdf"
-	bind:files
+	onchange={async (event) => {
+		const file = event.currentTarget.files?.[0];
+		if (file) await pdfSlick.loadDocument(await file.arrayBuffer());
+	}}
 	id="upload-file"
 	type="file"
 	class="absolute -top-full -left-full opacity-0"
@@ -134,7 +115,7 @@
 					class="inline-flex rounded shadow-sm justify-center border border-slate-300 bg-white divide-x divide-x-slate-100"
 				>
 					<button
-						on:click={onGotoPrevious}
+						onclick={onGotoPrevious}
 						disabled={pageNumber <= 1}
 						id="previousBtn"
 						type="button"
@@ -158,7 +139,7 @@
 						</svg>
 					</button>
 					<button
-						on:click={zoomOut}
+						onclick={zoomOut}
 						id="zoomOutBtn"
 						type="button"
 						class="relative inline-flex items-center px-2 py-2 text-slate-500 ring-0 ring-inset ring-slate-700 hover:bg-slate-50 enabled:hover:text-slate-900 transition-all focus:z-10 pointer-events-auto disabled:opacity-70"
@@ -181,7 +162,7 @@
 						</svg>
 					</button>
 					<button
-						on:click={zoomIn}
+						onclick={zoomIn}
 						id="zoomInBtn"
 						type="button"
 						class="relative inline-flex items-center px-2 py-2 text-slate-500 ring-0 ring-inset ring-slate-700 hover:bg-slate-50 enabled:hover:text-slate-900 transition-all focus:z-10 pointer-events-auto disabled:opacity-70"
@@ -204,7 +185,7 @@
 						</svg>
 					</button>
 					<button
-						on:click={onGotoNext}
+						onclick={onGotoNext}
 						disabled={pageNumber >= numPages}
 						id="nextBtn"
 						type="button"

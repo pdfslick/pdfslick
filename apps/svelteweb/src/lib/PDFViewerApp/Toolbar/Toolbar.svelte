@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Tooltip from '$lib/Tooltip.svelte';
+	import Tooltip from '#lib/Tooltip.svelte';
 	import Splitter from './Splitter.svelte';
 	import ZoomSelector from './ZoomSelector.svelte';
-	import { pdfSlickStore, isThumbsbarOpen } from '$lib/store';
+	import { pdfSlickStore, isThumbsbarOpen } from '#lib/store.js';
 	import MoreActions from './MoreActions.svelte';
 	import FreeTextMenu from './FreeTextMenu.svelte';
 	import InkMenu from './InkMenu.svelte';

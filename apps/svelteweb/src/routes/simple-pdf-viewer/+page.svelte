@@ -17,9 +17,8 @@
 	/**
 	 * We keep PDF Slick state portions of interest in reactive Svelte vars
 	 */
-	let pageNumber = 1;
-	let numPages = 0;
-	let scaleValue: string | undefined;
+	let pageNumber = $state(1);
+	let numPages = $state(0);
 
 	onMount(async () => {
 		/**
@@ -50,11 +49,12 @@
 		 * Resize observer — if zoom is not an absolute numeric value, adjust the PDF accordingly
 		 */
 		RO = new ResizeObserver(() => {
-			// const { scaleValue } = store.getState();
+			const { scaleValue } = store.getState();
 			if (scaleValue && ['page-width', 'page-fit', 'auto'].includes(scaleValue)) {
 				pdfSlick.viewer.currentScaleValue = scaleValue;
 			}
 		});
+		RO.observe(container);
 
 		/**
 		 * We can subscribe to state changes, and keep values of interest as reactive Svelte vars,
@@ -65,7 +65,6 @@
 		unsubscribe = store.subscribe((s) => {
 			pageNumber = s.pageNumber;
 			numPages = s.numPages;
-			scaleValue = s.scaleValue;
 		});
 	});
 
@@ -73,12 +72,6 @@
 		unsubscribe();
 		RO?.disconnect();
 	});
-
-	$: {
-		if (RO && container) {
-			RO.observe(container);
-		}
-	}
 
 	const onGotoNext = () => pdfSlick?.gotoPage(Math.min(pageNumber + 1, numPages));
 	const onGotoPrevious = () => pdfSlick?.gotoPage(Math.max(pageNumber - 1, 1));
@@ -107,7 +100,7 @@
 				class="inline-flex rounded shadow-sm justify-center border border-slate-300 bg-white divide-x divide-x-slate-100"
 			>
 				<button
-					on:click={onGotoPrevious}
+					onclick={onGotoPrevious}
 					disabled={pageNumber <= 1}
 					id="previousBtn"
 					type="button"
@@ -131,7 +124,7 @@
 					</svg>
 				</button>
 				<button
-					on:click={zoomOut}
+					onclick={zoomOut}
 					id="zoomOutBtn"
 					type="button"
 					class="relative inline-flex items-center px-2 py-2 text-slate-500 ring-0 ring-inset ring-slate-700 hover:bg-slate-50 enabled:hover:text-slate-900 transition-all focus:z-10 pointer-events-auto disabled:opacity-70"
@@ -154,7 +147,7 @@
 					</svg>
 				</button>
 				<button
-					on:click={zoomIn}
+					onclick={zoomIn}
 					id="zoomInBtn"
 					type="button"
 					class="relative inline-flex items-center px-2 py-2 text-slate-500 ring-0 ring-inset ring-slate-700 hover:bg-slate-50 enabled:hover:text-slate-900 transition-all focus:z-10 pointer-events-auto disabled:opacity-70"
@@ -177,7 +170,7 @@
 					</svg>
 				</button>
 				<button
-					on:click={onGotoNext}
+					onclick={onGotoNext}
 					disabled={pageNumber >= numPages}
 					id="nextBtn"
 					type="button"

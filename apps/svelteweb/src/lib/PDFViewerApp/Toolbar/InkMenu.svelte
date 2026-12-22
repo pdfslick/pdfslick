@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { pdfSlickStore } from '$lib/store';
-	import { default as colors, colorStrengths, colorNames } from '$lib/colors';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
+	import { pdfSlickStore } from '#lib/store.js';
+	import { default as colors, colorStrengths, colorNames } from '#lib/colors.js';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
 	import { AnnotationEditorType, AnnotationEditorParamsType } from 'pdfjs-dist';
 
 	let thickness = $state(1);

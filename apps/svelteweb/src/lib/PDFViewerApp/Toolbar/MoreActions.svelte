@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { pdfSlickStore } from '$lib/store';
+	import { pdfSlickStore } from '#lib/store.js';
 	import { SpreadMode, ScrollMode } from '@pdfslick/core';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
 
 	let openPdfFileRef: HTMLInputElement;
 	let { isDocumentInfoOpen = $bindable(false) } = $props();

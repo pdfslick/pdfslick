@@ -3,7 +3,7 @@
 	import { onMount, onDestroy } from 'svelte';
 	import Thumbsbar from './Thumbsbar/Thumbsbar.svelte';
 	import Toolbar from './Toolbar/Toolbar.svelte';
-	import { pdfSlickStore, isThumbsbarOpen } from '$lib/store';
+	import { pdfSlickStore, isThumbsbarOpen } from '#lib/store.js';
 
 	/**
 	 * We'll use predefined PDF url to a document, but if this were a

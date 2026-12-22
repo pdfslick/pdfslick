@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { pdfSlickStore, tab } from '$lib/store';
+	import { pdfSlickStore, tab } from '#lib/store.js';
 	import { clsx } from 'clsx';
 	import OutlineItems from './OutlineItems.svelte';
 </script>
