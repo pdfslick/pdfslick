@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PDFViewerApp } from '$lib';
+	import { PDFViewerApp } from '#lib';
 </script>
 
 <svelte:head>

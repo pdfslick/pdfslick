@@ -2,30 +2,24 @@
 	import { onMount } from 'svelte';
 	import Portal from 'svelte-portal';
 	import { clsx } from 'clsx';
-	import { pdfSlickStore, tab } from '$lib/store';
+	import { pdfSlickStore, tab } from '#lib/store.js';
 
-	export let thumbsRef: HTMLDivElement;
+	let { thumbsRef = $bindable() }: { thumbsRef: HTMLDivElement } = $props();
 
-	let cols = 1;
-	let RO: ResizeObserver;
+	let cols = $state(1);
 
 	onMount(() => {
 		/**
 		 * Resize observer — update thumbnails cols
 		 */
-		RO = new ResizeObserver(() => {
+		const observer = new ResizeObserver(() => {
 			const width = thumbsRef.clientWidth;
 			cols = Math.round(width / 200);
 		});
 
-		return () => RO?.disconnect();
+		observer.observe(thumbsRef);
+		return () => observer.disconnect();
 	});
-
-	$: {
-		if (RO && thumbsRef) {
-			RO.observe(thumbsRef);
-		}
-	}
 </script>
 
 <div
@@ -56,7 +50,7 @@
 			<div>
 				<div class="flex justify-center">
 					<button
-						on:click={() => $pdfSlickStore?.pdfSlick?.gotoPage(pageNumber)}
+						onclick={() => $pdfSlickStore?.pdfSlick?.gotoPage(pageNumber)}
 						class={clsx('p-0.5', {
 							'bg-blue-400 shadow-sm': loaded && pageNumber === $pdfSlickStore?.pageNumber,
 							'bg-transparent': pageNumber !== $pdfSlickStore?.pageNumber || !loaded

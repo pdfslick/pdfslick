@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Portal from 'svelte-portal';
-	import Tooltip from '$lib/Tooltip.svelte';
-	import { pdfSlickStore } from '$lib/store';
+	import Tooltip from '#lib/Tooltip.svelte';
+	import { pdfSlickStore } from '#lib/store.js';
 
 	let { isOpen = $bindable() } = $props();
 

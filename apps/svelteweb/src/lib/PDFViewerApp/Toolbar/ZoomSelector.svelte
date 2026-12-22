@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { pdfSlickStore } from '$lib/store';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
+	import { pdfSlickStore } from '#lib/store.js';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
 
 	const presets = new Map([
 		['auto', 'Auto'],
@@ -24,7 +24,7 @@
 		aria-label="Zoom Out"
 		disabled={!$pdfSlickStore?.pdfSlick || $pdfSlickStore?.scale <= 0.25}
 		class="inline-flex enabled:hover:bg-slate-200 enabled:hover:text-black text-slate-500 disabled:text-slate-300 p-1 rounded-sm transition-all group relative focus:border-blue-400 focus:ring-0 focus:shadow-sm outline-hidden border border-transparent"
-		on:click={() => $pdfSlickStore?.pdfSlick?.viewer?.decreaseScale()}
+		onclick={() => $pdfSlickStore?.pdfSlick?.viewer?.decreaseScale()}
 	>
 		<iconify-icon height={16} icon="codicon:remove"></iconify-icon>
 	</button>
@@ -153,7 +153,7 @@
 		aria-label="Zoom In"
 		disabled={!$pdfSlickStore?.pdfSlick || $pdfSlickStore?.scale >= 5}
 		class="inline-flex enabled:hover:bg-slate-200 enabled:hover:text-black text-slate-500 disabled:text-slate-300 p-1 rounded-sm transition-all group relative focus:border-blue-400 focus:ring-0 focus:shadow-sm outline-hidden border border-transparent"
-		on:click={() => $pdfSlickStore?.pdfSlick?.viewer?.increaseScale()}
+		onclick={() => $pdfSlickStore?.pdfSlick?.viewer?.increaseScale()}
 	>
 		<iconify-icon height={16} icon="codicon:add"></iconify-icon>
 	</button>

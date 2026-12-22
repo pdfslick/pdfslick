@@ -10,7 +10,7 @@
 	let container: HTMLDivElement;
 	let pdfSlick: PDFSlick;
 
-	let error: PDFException | null = null;
+	let error = $state<PDFException | null>(null);
 
 	onMount(async () => {
 		/**
@@ -48,9 +48,8 @@
 	<div class="flex-1 relative h-full" id="container">
 		<div
 			id="viewerContainer"
-			class="pdfSlickContainer absolute inset-0 overflow-auto"
+			class={['pdfSlickContainer absolute inset-0 overflow-auto', { hidden: !!error }]}
 			bind:this={container}
-			class:hidden={!!error}
 		>
 			<div id="viewer" class="pdfSlickViewer pdfViewer"></div>
 		</div>
